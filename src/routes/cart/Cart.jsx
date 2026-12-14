@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import CartItem from "../../components/cart/CartItem";
 import OrderSummary from "../../components/cart/OrderSummary";
 import "./Cart.css";
@@ -23,7 +23,7 @@ export default function Cart() {
       title={ci.title}
       price={getSalePrice(ci)}
       size={ci.size.tagged}
-      onClick={() => onRemove(ci.id)}
+      onRemove={() => onRemove(ci.id)}
     />
   )
 
@@ -31,6 +31,14 @@ export default function Cart() {
   const subtotal = cartItems
     .map(c => getSalePrice(c))
     .reduce((sum, current) => sum + current, 0);
+
+  const navigate = useNavigate();
+
+  function onClick() {
+    const orderNumber = Math.floor(Math.random() * 90000) + 10000;
+    navigate("/thank-you", { state: { items: cartItems, orderNumber: `VTM-${orderNumber}`} });
+    setCart([]);
+  }
 
   return (
     <main className="cart-page">
@@ -52,6 +60,9 @@ export default function Cart() {
           </ul>
         )}
       </div>
-      {!isEmpty && <OrderSummary subtotal={subtotal} />}
+      {!isEmpty && <OrderSummary
+        subtotal={subtotal}
+        onClick={onClick}
+      />}
     </main>)
 }
