@@ -1,6 +1,6 @@
 .thank-you-page {
   width: calc(100% - 2rem);
-  max-width: 720px;
+  max-width: 1100px;
   margin: 3rem auto;
 }
 
@@ -51,4 +51,23 @@
 .thank-you-page__button:focus-visible {
   outline: 3px solid var(--color-brand-highlight);
   outline-offset: 2px;
+}
+
+.thank-you-page__columns {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+@media screen and (max-width: 860px) {
+  .thank-you-page__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.thank-you-page__columns--single {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
 }

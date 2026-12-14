@@ -1,6 +1,7 @@
 import { Link, useLocation, useParams } from "react-router";
 import { getSubtotal } from "../../utils/getSubtotal";
 import YourOrder from "../../components/thank-you/YourOrder";
+import SaveDetails from "../../components/thank-you/SaveDetails";
 import "./ThankYou.css";
 import { useAuth } from "../../components/login/useAuth";
 import NotFound from "../not-found/NotFound";
@@ -47,11 +48,14 @@ export default function ThankYou() {
           <h1>Thank you for your order!</h1>
           <p className="thank-you-page__order-number">Order number: {orderNumber}</p>
         </div>
-        <YourOrder
-          subtotal={subtotal}
-          items={items}
-          customer={isLoggedIn ? mockCustomers.loggedIn : mockCustomers.guest}
-        />
+        <div className={`thank-you-page__columns ${isLoggedIn ? "thank-you-page__columns--single" : ""}`}>
+          <YourOrder
+            subtotal={subtotal}
+            items={items}
+            customer={isLoggedIn ? mockCustomers.loggedIn : mockCustomers.guest}
+          />
+          {!isLoggedIn && <SaveDetails />}
+        </div>
         <Link to="/products" className="thank-you-page__button">Continue shopping</Link>
       </div>
     </main>)
