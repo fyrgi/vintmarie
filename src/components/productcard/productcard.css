@@ -108,3 +108,8 @@
     min-height: 3.5rem;
   }
 }
+
+
+.product-card__availability { min-width: 0; margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm); line-height: 1.4; overflow-wrap: anywhere; }
+
+.product-card .product-details__add-to-cart:disabled { cursor: not-allowed; opacity: 0.6; }

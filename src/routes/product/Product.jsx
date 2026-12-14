@@ -123,7 +123,7 @@ export default function Product() {
         </div>
 
         <div className="product-details__actions">
-          <AddToCart productId={product.id}/>
+          <AddToCart productId={product.id} stock={product.stock} />
 
           <button
             className={`product-details__favorite${favorite ? " is-active" : ""}`}

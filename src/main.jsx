@@ -40,18 +40,20 @@ createRoot(document.getElementById("root")).render(
               product pages and My Page. */}
           <FavoritesProvider>
             <Navbar />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/products" element={<Products />} />
-              <Route path="/products/:id" element={<Product />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/thank-you/:orderNumber" element={<ThankYou />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/my-page" element={<MyPage />} />
-              <Route path="/about" element={<About />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <OrderHistoryProvider>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/products" element={<Products />} />
+                <Route path="/products/:id" element={<Product />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/thank-you/:orderNumber" element={<ThankYou />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/my-page" element={<MyPage />} />
+                <Route path="/about" element={<About />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </OrderHistoryProvider>
             <Footer />
           </FavoritesProvider>
           {/* FAVORITES: end of the FavoritesProvider wrapper. */}
