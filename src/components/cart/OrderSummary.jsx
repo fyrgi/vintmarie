@@ -1,11 +1,9 @@
 import './OrderSummary.css';
 import { formatPrice } from '../../utils/formatPrice';
-
-const SHIPPING_COST = 49;
-const FREE_SHIPPING_FROM = 500;
+import { getShipping, SHIPPING_COST, FREE_SHIPPING_FROM } from '../../utils/shipping';
 
 export default function OrderSummary({ subtotal, onClick }) {
-  const shipping = subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_COST;
+  const shipping = getShipping(subtotal);
 
   return (
     <section className="order-summary">

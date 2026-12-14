@@ -5,6 +5,7 @@ import "./Cart.css";
 import { useCart, useSetCart } from "../../components/cart/CartContext";
 import { product } from "../../data/products";
 import { getSalePrice } from "../../utils/getSalePrice";
+import { getSubtotal } from "../../utils/getSubtotal";
 
 export default function Cart() {
   const cart = useCart();
@@ -28,9 +29,7 @@ export default function Cart() {
   )
 
   const isEmpty = cartItems.length === 0;
-  const subtotal = cartItems
-    .map(c => getSalePrice(c))
-    .reduce((sum, current) => sum + current, 0);
+  const subtotal = getSubtotal(cartItems);
 
   const navigate = useNavigate();
 
