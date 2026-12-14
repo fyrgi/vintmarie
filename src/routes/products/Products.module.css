@@ -1,8 +1,6 @@
 
 .productsPage {
-  width: min(100% - 3rem, 1280px);
-  margin: 0 auto;
-  padding: 2rem 0 4rem;
+  padding: 2rem var(--space-lg) 4rem;
 }
 
 .heading {
@@ -62,8 +60,8 @@
 
 @media (max-width: 640px) {
   .productsPage {
-    width: min(100% - 2rem, 1280px);
     padding-top: 1.5rem;
+    padding-inline: var(--space-md);
   }
 
   .heading {

@@ -14,7 +14,7 @@ export default function Home() {
       <h1 className="home__title">Vitmarie — curated vintage clothing</h1>
       <HeroCarousel />
       <section
-        className="home__products"
+        className="home__products container"
         aria-labelledby="featured-products-heading"
       >
         <h2 id="featured-products-heading">Featured products</h2>

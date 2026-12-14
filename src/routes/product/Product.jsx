@@ -66,7 +66,7 @@ export default function Product() {
   const era = product.era;
 
   return (
-    <main className="product-layout">
+    <main className="product-layout container container--wide">
       <div className="product-sidebar-slot">
         <CategoriesSidebar
           categories={categories}
@@ -86,7 +86,11 @@ export default function Product() {
       >
         <header className="product-details__header">
           <div className="product-details__badges">
-            {era && <span className="product-details__era">{era}</span>}
+            {era && (
+              <span className="product-details__era pill pill--outline">
+                {era}
+              </span>
+            )}
           </div>
 
           <h1 className="product-details__title">{product.title}</h1>
@@ -123,7 +127,7 @@ export default function Product() {
 
         <div className="product-details__actions">
           <button
-            className="product-details__add-to-cart"
+            className="product-details__add-to-cart btn btn--primary"
             type="button"
             disabled={product.stock <= 0}
           >
@@ -131,7 +135,7 @@ export default function Product() {
           </button>
 
           <button
-            className={`product-details__favorite${favorite ? " is-active" : ""}`}
+            className={`product-details__favorite btn btn--secondary${favorite ? " is-active" : ""}`}
             type="button"
             onClick={handleFavoriteClick}
             aria-label={

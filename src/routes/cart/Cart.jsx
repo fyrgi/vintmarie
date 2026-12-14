@@ -5,12 +5,12 @@ import styles from "./Cart.module.css";
 
 export default function Cart() {
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} container`}>
       <div className={styles.content}>
         <div className={styles.cartHeader}>
           <h1>Your cart (item count)</h1>
           <Link to='/products'>Continue shopping</Link>
-          <div className={styles.notice}>
+          <div className={`${styles.notice} alert alert--info`}>
             <p>Notice: Items in your cart are not reserved until you pay.</p>
           </div>
         </div>

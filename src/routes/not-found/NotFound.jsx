@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <main className="not-found">
       <section
-        className="not-found__content"
+        className="not-found__content container container--narrow"
         aria-labelledby="not-found-title"
       >
         <p className="not-found__code">404</p>
@@ -19,7 +19,7 @@ export default function NotFound() {
           exist or may have been moved.
         </p>
 
-        <Link className="not-found__home-link" to="/">
+        <Link className="not-found__home-link btn btn--primary" to="/">
           Back to homepage
         </Link>
       </section>

@@ -148,7 +148,7 @@ export default function Products() {
     : "No products found in this category.";
 
   return (
-    <main className={styles.productsPage}>
+    <main className={`${styles.productsPage} container`}>
       <h1 className={styles.heading}>All Products</h1>
 
       <div className={styles.layout}>

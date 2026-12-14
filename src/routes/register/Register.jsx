@@ -5,7 +5,7 @@ import "./Register.css";
 export default function Register() {
   return (
     <section className="register-page">
-      <div className="register-page__card">
+      <div className="register-page__card card">
         <h1 className="register-page__title">Create account</h1>
         <RegisterForm />
         <p className="register-page__switch">

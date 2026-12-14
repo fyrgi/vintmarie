@@ -1,7 +1,5 @@
 .page {
-  width: calc(100% - 2rem);
-  max-width: 1200px;
-  margin: 3rem auto;
+  margin-block: 3rem;
   display: flex;
   gap: 2rem;
 }
@@ -22,12 +20,6 @@
   line-height: 1;
 }
 
-.notice {
-  background-color: #f4f4f4;
-  border-radius: 4px;
-  padding: 0.875rem 1rem;
-  font-size: 0.875rem;
-}
 
 .cartList {
   list-style: none;

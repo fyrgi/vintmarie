@@ -15,9 +15,8 @@
 }
 
 .home__products {
-  width: calc(100% - var(--space-xl));
-  max-width: var(--container-max);
-  margin: var(--space-3xl) auto;
+  margin-block: var(--space-3xl);
+  padding-inline: var(--space-md);
 }
 
 .home__products h2 {
