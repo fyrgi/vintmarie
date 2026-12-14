@@ -7,6 +7,7 @@ import ProductAccordion from "../../components/product-accordion/ProductAccordio
 import ProductGallery from "../../components/product-gallery/ProductGallery";
 import ProductPrice from "../../components/product-price/ProductPrice";
 import { product as productDb } from "../../data/products";
+import AddToCart from "../../components/cart/AddToCart";
 import NotFound from "../not-found/NotFound";
 import "./Product.css";
 import "../../styles/index.css";
@@ -122,13 +123,7 @@ export default function Product() {
         </div>
 
         <div className="product-details__actions">
-          <button
-            className="product-details__add-to-cart"
-            type="button"
-            disabled={product.stock <= 0}
-          >
-            Add to cart
-          </button>
+          <AddToCart productId={product.id}/>
 
           <button
             className={`product-details__favorite${favorite ? " is-active" : ""}`}
