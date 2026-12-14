@@ -32,7 +32,7 @@ const defaultSlides = [
     title: "Up to 15% off selected pieces",
     subtitle: "A small edit of marked-down favourites — while they last.",
     cta: "Shop the sale",
-    href: "/products",
+    href: "/products?category=sale",
     image: dress4,
   },
   {
@@ -41,7 +41,7 @@ const defaultSlides = [
     title: "Tailored jackets for every season",
     subtitle: "Navy, beige, cream, and brown — structured layers that last.",
     cta: "Shop jackets",
-    href: "/products",
+    href: "/products?category=jackets",
     image: jacket1,
   },
   {
