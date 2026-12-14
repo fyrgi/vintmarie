@@ -52,11 +52,3 @@
   outline: 3px solid var(--color-brand-highlight);
   outline-offset: 2px;
 }
-
-.thank-you-page__empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-lg);
-  text-align: center;
-}

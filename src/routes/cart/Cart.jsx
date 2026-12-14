@@ -35,7 +35,7 @@ export default function Cart() {
 
   function onClick() {
     const orderNumber = Math.floor(Math.random() * 90000) + 10000;
-    navigate("/thank-you", { state: { items: cartItems, orderNumber: `VTM-${orderNumber}`} });
+    navigate(`/thank-you/${orderNumber}`, { state: { items: cartItems, orderNumber: `VTM-${orderNumber}` } });
     setCart([]);
   }
 

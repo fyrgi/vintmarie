@@ -34,7 +34,7 @@ createRoot(document.getElementById("root")).render(
               <Route path="/products" element={<Products />} />
               <Route path="/products/:id" element={<Product />} />
               <Route path="/cart" element={<Cart />} />
-              <Route path="/thank-you" element={<ThankYou />} />
+              <Route path="/thank-you/:orderNumber" element={<ThankYou />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/my-page" element={<MyPage />} />
