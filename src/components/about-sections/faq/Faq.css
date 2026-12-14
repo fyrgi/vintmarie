@@ -1,69 +1,36 @@
 .faq {
-    padding-block: var(--space-3xl);
-    padding-inline: var(--space-md);
-    background: var(--color-bg-surface);
+  padding-block: 4rem 6rem;
+  padding-inline: 1rem;
+  background: #dddddd;
 }
 
 .faq__content {
-    width: 100%;
-    max-width: var(--container-max);
-    margin-inline: auto;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
 }
 
-.faq__grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-    justify-content: center;
+.faq__columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: start;
 }
 
-.faq__card {
-    background-color: var(--color-text-inverse);
-    flex-basis: 30%;
-    flex-grow: 1;
-    min-width: 300px;
+.faq__col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.faq__question {
-    background-color: #bbbbbb;
-    padding-inline: 0.75rem;
-    padding-block: 0.5rem;
+@media (max-width: 900px) {
+  .faq__columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.faq__info {
-    padding-inline: 0.75rem;
-    padding-block: 0.5rem;
-}
-
-.faq__form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.faq__label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.faq__input,
-.faq__textarea {
-    width: 100%;
-    padding: 0.4rem 0.5rem;
-    border: 1px solid #bbbbbb;
-    border-radius: 0.25rem;
-}
-
-.faq__textarea {
-    min-height: 5rem;
-}
-
-.faq__submit {
-    align-self: flex-start;
-    padding: 0.5rem 1.25rem;
-    border: none;
-    border-radius: 0.25rem;
-    background-color: #2f4a3a;
-    color: #fefefe;
+@media (max-width: 600px) {
+  .faq__columns {
+    grid-template-columns: 1fr;
+  }
 }

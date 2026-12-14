@@ -47,6 +47,10 @@
     .about-us__content img {
         max-width: 100%;
         order: 2;
+
+        &:last-of-type{
+            display: none;
+        }
     }
 }
 

@@ -1,0 +1,63 @@
+.faq__card {
+  background-color: #ffffff;
+  break-inside: avoid;
+}
+
+.faq__heading {
+  margin: 0;
+}
+
+.faq__question {
+  width: 100%;
+  border: none;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  background-color: #bbbbbb;
+  padding-inline: 0.75rem;
+  padding-block: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.faq__icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq__icon--open {
+  transform: rotate(45deg);
+}
+
+/* Smooth height animation without hardcoding max-height */
+.faq__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.faq__collapse--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq__collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.faq__info {
+  padding-inline: 0.75rem;
+  padding-block: 0.5rem;
+}
+
+.faq__info p {
+  margin: 0;
+}

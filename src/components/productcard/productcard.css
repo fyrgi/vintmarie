@@ -23,6 +23,17 @@
   font-size: var(--text-base);
 }
 
+.product-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: baseline;
+}
+
+.product-card__old-price {
+  color: var(--color-text-secondary);
+}
+
 .product-card__button {
   min-height: var(--space-xl);
   border: 0;
