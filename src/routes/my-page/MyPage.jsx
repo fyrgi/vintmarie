@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { useAuth } from "../../components/login/useAuth";
 import ProtectedRoute from "../../components/login/ProtectedRoute";
 import Favorites from "../../components/favorites/Favorites";
+import OrderHistory from "../../components/order-history/OrderHistory";
 
 const mockInfo = {
   fullName: "Alex Andersson",
@@ -17,7 +18,6 @@ function MyPageContent() {
   const navigate = useNavigate();
 
   function handleLogout() {
-    
     startTransition(() => {
       navigate("/");
       logout();
@@ -30,6 +30,7 @@ function MyPageContent() {
       <p className="my-page__welcome">
         Welcome, <strong>{user.userName}</strong>!
       </p>
+
       <section className="my-page__section" aria-labelledby="my-info-title">
         <h2 id="my-info-title">My details</h2>
         <dl className="my-page__info">
@@ -58,9 +59,11 @@ function MyPageContent() {
             <dd>{mockInfo.memberSince}</dd>
           </div>
         </dl>
+
         <p className="my-page__note">
           The details above are made up, except for your username.
         </p>
+
         <button type="button" className="my-page__logout" onClick={handleLogout}>
           Sign out
         </button>
@@ -68,6 +71,7 @@ function MyPageContent() {
 
       <Favorites />
 
+      <OrderHistory />
     </section>
   );
 }
