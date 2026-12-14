@@ -1,0 +1,76 @@
+.register-form {
+    display: grid;
+    gap: var(--space-md, 1rem);
+}
+
+.register-form__field {
+    display: grid;
+    gap: var(--space-2xs, 0.25rem);
+}
+
+.register-form__field label {
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    color: var(--color-text-secondary, #7a6a5d);
+}
+
+.register-form__field input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-sm, 0.75rem);
+    background-color: #fff;
+    color: var(--color-text-primary, #2b211c);
+    border: 1px solid var(--color-border-strong, #7a6a5d);
+    border-radius: var(--radius-sm, 0.25rem);
+    transition: border-color var(--transition-fast, 150ms ease);
+}
+
+.register-form__field input:focus-visible {
+    border-color: var(--color-brand-primary, #2f4a3a);
+    outline: 3px solid var(--color-brand-accent, #b5654a);
+    outline-offset: 2px;
+}
+
+.register-form__message {
+    padding: var(--space-sm, 0.75rem) var(--space-md, 1rem);
+    border-left: 3px solid currentColor;
+    border-radius: var(--radius-sm, 0.25rem);
+    background-color: var(--color-bg-surface, #eadfd0);
+    font-size: var(--text-sm, 0.875rem);
+}
+
+.register-form__message--error {
+    color: var(--color-brand-accent-hover, #9c533a);
+}
+
+.register-form__message--success {
+    color: var(--color-brand-primary, #2f4a3a);
+}
+
+.register-form__message a {
+    color: inherit;
+    font-weight: 600;
+    text-underline-offset: 0.15em;
+}
+
+.register-form__submit {
+    min-height: 3.25rem;
+    margin-top: var(--space-xs, 0.5rem);
+    padding: var(--space-sm, 0.75rem) var(--space-md, 1rem);
+    border: 1px solid var(--color-brand-primary, #2f4a3a);
+    border-radius: var(--radius-sm, 0.25rem);
+    background-color: var(--color-brand-primary, #2f4a3a);
+    color: var(--color-text-inverse, #f5efe6);
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 600;
+    transition: background-color var(--transition-fast, 150ms ease);
+}
+
+.register-form__submit:hover {
+    background-color: var(--color-brand-primary-hover, #23382c);
+}
+
+.register-form__submit:focus-visible {
+    outline: 3px solid var(--color-brand-accent, #b5654a);
+    outline-offset: 2px;
+}

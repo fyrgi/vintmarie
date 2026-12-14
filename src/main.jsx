@@ -1,3 +1,4 @@
+import NotFound from "./routes/not-found/NotFound";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles/fonts.css";
@@ -16,37 +17,34 @@ import Products from "./routes/products/Products";
 import ThankYou from "./routes/thank-you/ThankYou";
 import Footer from "./components/footer/Footer";
 import Navbar from "./components/navbar/Navbar";
-// LOGIN: NEW import. AuthProvider holds the login state for the whole app.
 import AuthProvider from "./components/login/AuthProvider";
 import Register from "./routes/register/Register";
 import CartProvider from "./components/cart/CartProvider";
+import { FavoritesProvider } from "./context/FavoritesContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      {/* LOGIN: NEW wrapper. Everything inside <AuthProvider> can call
-          useAuth(): the Navbar (Sign in / My Page), the login form, and
-          My Page. It must wrap Navbar too, not only <Routes>, because the
-          Navbar needs to know if someone is logged in.
-          A future <CartProvider> goes INSIDE this one (agreed order). */}
       <AuthProvider>
         <CartProvider>
-          <Navbar />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/products/:id" element={<Product />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/thank-you" element={<ThankYou />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/my-page" element={<MyPage />} />
-            <Route path="/about" element={<About />} />
-          </Routes>
-          <Footer />
+          <FavoritesProvider>
+            <Navbar />
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/products/:id" element={<Product />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/thank-you" element={<ThankYou />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/my-page" element={<MyPage />} />
+              <Route path="/about" element={<About />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <Footer />
+          </FavoritesProvider>
         </CartProvider>
       </AuthProvider>
-      {/* LOGIN: end of the AuthProvider wrapper. */}
     </BrowserRouter>
   </StrictMode>,
 );

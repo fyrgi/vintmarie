@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 import CategoriesSidebar from "../../components/categories-sidebar/CategoriesSidebar";
 import ProductCard from "../../components/productcard/ProductCard";
 import SearchBar from "../../components/search-bar/SearchBar";
@@ -77,8 +78,21 @@ function matchesSearch(item, searchTerms) {
 }
 
 export default function Products() {
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedCategory = searchParams.get("category") ?? "all";
   const [searchQuery, setSearchQuery] = useState("");
+
+  function handleCategoryChange(category) {
+    const nextSearchParams = new URLSearchParams(searchParams);
+
+    if (category === "all") {
+      nextSearchParams.delete("category");
+    } else {
+      nextSearchParams.set("category", category);
+    }
+
+    setSearchParams(nextSearchParams);
+  }
 
   const allProducts = useMemo(
     () => product.flatMap((group) => group.products),
@@ -141,7 +155,7 @@ export default function Products() {
         <CategoriesSidebar
           categories={categories}
           selectedCategory={activeCategory}
-          onCategoryChange={setSelectedCategory}
+          onCategoryChange={handleCategoryChange}
           categoryCounts={categoryCounts}
         />
 

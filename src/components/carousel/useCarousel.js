@@ -5,11 +5,18 @@ const SETTLE_THRESHOLD_PX = 2;
 export default function useCarousel(slides = [], autoPlayInterval = 0) {
   const sliderRef = useRef(null);
   const isJumpingRef = useRef(false);
+  const lastSettledIndexRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [timerResetKey, setTimerResetKey] = useState(0);
 
   const count = slides.length;
   const hasLoop = count > 1;
+
+  // Bump this to restart the autoplay countdown from zero.
+  const resetTimer = useCallback(() => {
+    setTimerResetKey((key) => key + 1);
+  }, []);
 
   // Clones of the last and first slides sit at either end to fake an infinite loop.
   const extendedSlides = hasLoop
@@ -40,11 +47,13 @@ export default function useCarousel(slides = [], autoPlayInterval = 0) {
       isJumpingRef.current = true;
       scrollToDomIndex(domIndex, 'instant');
       setActiveIndex(realIndex);
+      lastSettledIndexRef.current = realIndex;
+      resetTimer();
       requestAnimationFrame(() => {
         isJumpingRef.current = false;
       });
     },
-    [scrollToDomIndex]
+    [resetTimer, scrollToDomIndex]
   );
 
   // Start on the first real slide, past the leading clone.
@@ -73,16 +82,34 @@ export default function useCarousel(slides = [], autoPlayInterval = 0) {
       return;
     }
 
-    setActiveIndex((domIndex - 1 + count) % count);
-  }, [count, hasLoop, jumpFromClone]);
+    const nextIndex = (domIndex - 1 + count) % count;
+    setActiveIndex(nextIndex);
+
+    // Restart the autoplay countdown whenever a slide settles, so a manual
+    // swipe gets the full interval instead of the leftover time.
+    if (isSettled && lastSettledIndexRef.current !== nextIndex) {
+      lastSettledIndexRef.current = nextIndex;
+      resetTimer();
+    }
+  }, [count, hasLoop, jumpFromClone, resetTimer]);
 
   const scrollToSlide = useCallback(
-    (realIndex) => scrollToDomIndex(toDomIndex(realIndex), 'smooth'),
-    [scrollToDomIndex, toDomIndex]
+    (realIndex) => {
+      scrollToDomIndex(toDomIndex(realIndex), 'smooth');
+      resetTimer();
+    },
+    [resetTimer, scrollToDomIndex, toDomIndex]
   );
 
-  const handlePrev = useCallback(() => scrollByPage(-1), [scrollByPage]);
-  const handleNext = useCallback(() => scrollByPage(1), [scrollByPage]);
+  const handlePrev = useCallback(() => {
+    scrollByPage(-1);
+    resetTimer();
+  }, [resetTimer, scrollByPage]);
+
+  const handleNext = useCallback(() => {
+    scrollByPage(1);
+    resetTimer();
+  }, [resetTimer, scrollByPage]);
   const handlePause = useCallback(() => setIsPaused(true), []);
   const handlePlay = useCallback(() => setIsPaused(false), []);
 
@@ -93,7 +120,7 @@ export default function useCarousel(slides = [], autoPlayInterval = 0) {
 
     const timer = setInterval(handleNext, autoPlayInterval);
     return () => clearInterval(timer);
-  }, [isAutoPlaying, autoPlayInterval, handleNext]);
+  }, [isAutoPlaying, autoPlayInterval, handleNext, timerResetKey]);
 
   // Keep the current slide aligned when the viewport width changes.
   useEffect(() => {
