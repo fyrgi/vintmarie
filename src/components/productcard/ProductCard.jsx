@@ -73,7 +73,7 @@ export default function ProductCard({ product }) {
         />
 
         <button
-          className="product-card__button"
+          className="product-card__button btn btn--primary"
           type="button"
           onClick={() => console.log(`Added ${product.title} to cart`)}
         >

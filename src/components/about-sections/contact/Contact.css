@@ -1,13 +1,11 @@
-padding: var(--space-md);
+.contact {
+    padding: var(--space-md);
+}
 
 .contact__content {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: var(--space-xl);
-
-    width: 100%;
-    max-width: var(--container-max);
-    margin-inline: auto;
 }
 
 .contact__content h2 {
@@ -31,7 +29,8 @@ padding: var(--space-md);
     flex-basis: 100%;
 }
 
-padding: var(--space-md);
+.contact__info {
+    padding: var(--space-md);
     background-color: var(--color-bg-surface);
 }
 

@@ -4,7 +4,7 @@ import heroImage from "../../../assets/about-us/hero-1.webp";
 export default function Hero() {
   return (
     <section className="hero">
-      <div className="hero__content">
+      <div className="hero__content container">
         <img className="hero__image" src={heroImage} alt="" />
         <div className="hero__text">
           <h1>Hero lorem ipsum</h1>

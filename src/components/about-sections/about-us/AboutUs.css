@@ -8,10 +8,6 @@
     flex-wrap: wrap;
     align-items: stretch;
     gap: var(--space-md);
-
-    width: 100%;
-    max-width: var(--container-max);
-    margin-inline: auto;
 }
 
 .about-us__info {

@@ -5,7 +5,7 @@ import imageTwo from "../../../assets/about-us/about-us-2.webp";
 export default function AboutUs() {
   return (
     <section className="about-us">
-      <div className="about-us__content">
+      <div className="about-us__content container">
         <div className="about-us__info">
           <h2>About us</h2>
           <p>

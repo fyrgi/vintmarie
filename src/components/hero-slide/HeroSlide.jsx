@@ -18,12 +18,12 @@ export default function HeroSlide({
         aria-hidden="true"
       />
       <div className="hero-slide__overlay" />
-      <div className="hero-slide__content">
+      <div className="hero-slide__content container">
         {eyebrow && <p className="hero-slide__eyebrow">{eyebrow}</p>}
         <h2 className="hero-slide__title">{title}</h2>
         {subtitle && <p className="hero-slide__subtitle">{subtitle}</p>}
         {cta && href && (
-          <Link className="hero-slide__cta" to={href}>
+          <Link className="hero-slide__cta btn btn--accent btn--pill" to={href}>
             {cta}
           </Link>
         )}

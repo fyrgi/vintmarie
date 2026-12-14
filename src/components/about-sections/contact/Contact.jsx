@@ -3,7 +3,7 @@ import "./Contact.css";
 export default function Contact() {
   return (
     <section className="contact" id="contact">
-      <div className="contact__content">
+      <div className="contact__content container">
       <h2>Contact us</h2>
         <form className="contact__form">
           <label className="contact__label">

@@ -1,7 +1,7 @@
 import styles from './OrderSummary.module.css';
 export default function OrderSummary() {
   return (
-    <section className={styles.orderSummary}>
+    <section className={`${styles.orderSummary} card`}>
       <h2>Order summary</h2>
       <dl>
         <div>
@@ -17,7 +17,7 @@ export default function OrderSummary() {
           <dd>Total amount</dd>
         </div>
       </dl>
-      <button type="button" className={styles.checkoutButton}>Checkout</button>
+      <button type="button" className={`${styles.checkoutButton} btn btn--primary`}>Checkout</button>
     </section>
   )
 }

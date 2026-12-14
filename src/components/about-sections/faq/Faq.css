@@ -5,9 +5,7 @@
 }
 
 .faq__content {
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
+  /* Layout handled by the .container utility. */
 }
 
 .faq__columns {
