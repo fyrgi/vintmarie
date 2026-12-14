@@ -1,10 +1,14 @@
 import "./productcard.css";
 import { Link, useLocation, useNavigate } from "react-router";
-import ProductPrice from "../product-price/ProductPrice";
+import AddToCart from "../cart/AddToCart";
+import { formatPrice } from "../../utils/formatPrice";
+import { getSalePrice } from "../../utils/getSalePrice";
 import { useAuth } from "../login/useAuth";
 import { useFavorites } from "../../hooks/useFavorites";
 
 export default function ProductCard({ product }) {
+  const hasDiscount = product.discountPercentage > 0;
+  const salePrice = getSalePrice(product);
   const { isLoggedIn } = useAuth();
   const { isFavorite, toggleFavorite } = useFavorites();
   const navigate = useNavigate();
@@ -22,7 +26,6 @@ export default function ProductCard({ product }) {
 
     toggleFavorite(product.id);
   }
-
   return (
     <article className="product-card">
       <Link to={`/products/${product.id}`} className="product-card__link">
@@ -65,20 +68,15 @@ export default function ProductCard({ product }) {
         <Link to={`/products/${product.id}`} className="product-card__link">
           <h3 className="product-card__title">{product.title}</h3>
         </Link>
-
-        <ProductPrice
-          price={product.price}
-          discountPercentage={product.discountPercentage}
-          variant="card"
-        />
-
-        <button
-          className="product-card__button"
-          type="button"
-          onClick={() => console.log(`Added ${product.title} to cart`)}
-        >
-          Add to Cart
-        </button>
+        <p className="product-card__price">
+          {hasDiscount && (
+            <del className="product-card__old-price">
+              {formatPrice(product.price)}
+            </del>
+          )}
+          <span>{formatPrice(salePrice)}</span>
+        </p>
+        <AddToCart productId={product.id}/>
       </div>
     </article>
   );
