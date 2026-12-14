@@ -12,7 +12,7 @@ export default function AddToCart({ productId }) {
 
   return (
     <button
-      className="add-to-cart"
+      className="product-details__add-to-cart"
       type="button"
       onClick={() => clickHandler(productId)}
       disabled={addedtoCart}
