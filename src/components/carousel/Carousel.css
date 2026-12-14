@@ -26,21 +26,31 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.5);
-  color: white;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: none;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  background: none;
+  color: var(--color-text-inverse);
+  font-size: 1.75rem;
+  line-height: 1;
   cursor: pointer;
   z-index: 10;
-  transition: background 0.2s;
   display: grid;
   place-items: center;
+  text-shadow: 0 1px 6px rgba(43, 33, 28, 0.8);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
 .carousel__btn:hover {
-  background: rgba(0, 0, 0, 0.8);
+  opacity: 0.8;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel__btn:focus-visible {
+  outline: 2px solid var(--color-mustard-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 .carousel__btn--prev {
@@ -49,6 +59,18 @@
 
 .carousel__btn--next {
   right: 16px;
+}
+
+@media screen and (max-width: 768px) {
+  .carousel__btn {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+
+  .carousel__btn:hover {
+    transform: scale(1.1);
+  }
 }
 
 /* Pagination Dots */
@@ -67,13 +89,13 @@
   height: 10px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--color-text-inverse);
   cursor: pointer;
   padding: 0;
   transition: background 0.2s, transform 0.2s;
 }
 
 .carousel__dot--active {
-  background: white;
+  background: var(--color-text-inverse);
   transform: scale(1.2);
 }

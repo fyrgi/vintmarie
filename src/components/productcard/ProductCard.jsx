@@ -1,0 +1,85 @@
+import "./productcard.css";
+import { Link, useLocation, useNavigate } from "react-router";
+import ProductPrice from "../product-price/ProductPrice";
+import { useAuth } from "../login/useAuth";
+import { useFavorites } from "../../hooks/useFavorites";
+
+export default function ProductCard({ product }) {
+  const { isLoggedIn } = useAuth();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const favorite = isFavorite(product.id);
+
+  function handleFavoriteClick() {
+    if (!isLoggedIn) {
+      navigate("/login", {
+        state: { from: `${location.pathname}${location.search}` },
+      });
+      return;
+    }
+
+    toggleFavorite(product.id);
+  }
+
+  return (
+    <article className="product-card">
+      <Link to={`/products/${product.id}`} className="product-card__link">
+        <img
+          className="product-card__image"
+          src={product.thumbnail}
+          alt={product.title}
+          loading="lazy"
+        />
+      </Link>
+
+      <button
+        className={`product-card__favorite${favorite ? " is-active" : ""}`}
+        type="button"
+        onClick={handleFavoriteClick}
+        aria-label={
+          favorite
+            ? `Remove ${product.title} from favorites`
+            : `Add ${product.title} to favorites`
+        }
+        aria-pressed={favorite}
+        title={favorite ? "Remove from favorites" : "Add to favorites"}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill={favorite ? "currentColor" : "none"}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M20.8 8.6c0 4.1-8.8 10-8.8 10S3.2 12.7 3.2 8.6a4.2 4.2 0 0 1 7.5-2.6l1.3 1.5 1.3-1.5a4.2 4.2 0 0 1 7.5 2.6Z"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+
+      <div className="product-card__details">
+        <Link to={`/products/${product.id}`} className="product-card__link">
+          <h3 className="product-card__title">{product.title}</h3>
+        </Link>
+
+        <ProductPrice
+          price={product.price}
+          discountPercentage={product.discountPercentage}
+          variant="card"
+        />
+
+        <button
+          className="product-card__button"
+          type="button"
+          onClick={() => console.log(`Added ${product.title} to cart`)}
+        >
+          Add to Cart
+        </button>
+      </div>
+    </article>
+  );
+}

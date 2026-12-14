@@ -1,0 +1,91 @@
+
+.searchBar {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #29251f;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.icon {
+  position: absolute;
+  left: 1rem;
+  color: #756b60;
+  font-size: 1.25rem;
+  pointer-events: none;
+  transform: rotate(-45deg);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.85rem 3rem 0.85rem 2.8rem;
+  border: 1px solid #d8d0c6;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #29251f;
+  font: inherit;
+  font-size: 0.95rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input::placeholder {
+  color: #9a9187;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #756b60;
+  box-shadow: 0 0 0 3px rgb(117 107 96 / 12%);
+}
+
+.clearButton {
+  position: absolute;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #756b60;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  background-color: #f5f2ed;
+  color: #29251f;
+}
+
+.clearButton:focus-visible {
+  outline: 2px solid #756b60;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .searchBar {
+    margin-bottom: 1.25rem;
+  }
+
+  .input {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}

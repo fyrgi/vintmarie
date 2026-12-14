@@ -1,14 +1,12 @@
-.contact {
-    padding: 1rem;
-}
+padding: var(--space-md);
 
 .contact__content {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 2rem;
+    gap: var(--space-xl);
 
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--container-max);
     margin-inline: auto;
 }
 
@@ -19,13 +17,13 @@
 .contact__form {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: var(--space-md);
 }
 
 .contact__label {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: var(--space-2xs);
     flex: 1 1 45%;
 }
 
@@ -33,9 +31,8 @@
     flex-basis: 100%;
 }
 
-.contact__info {
-    padding: 1rem;
-    background-color: lightgrey;
+padding: var(--space-md);
+    background-color: var(--color-bg-surface);
 }
 
 @media screen and (max-width: 768px) {

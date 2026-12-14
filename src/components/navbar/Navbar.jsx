@@ -1,21 +1,36 @@
-import { useState } from "react";
-import "./styles.css";
-import Logo from "../../assets/logo/vitmarie-logo.webp";
-import { Link, NavLink } from "react-router";
+import { startTransition } from "react";
+import "./Navbar.css";
+import Logo from "/images/vitmarie-logo.webp";
+import { Link, NavLink, useNavigate } from "react-router";
 import useMenuToggle from "./useMenuToggle";
+import { useAuth } from "../login/useAuth";
 
 export default function Navbar() {
-  const [isSignedIn, setIsSignedIn] = useState(false);
+  const { isLoggedIn: isSignedIn, logout } = useAuth();
+  const navigate = useNavigate();
   const {
     isOpen: isMenuOpen,
     close: closeMenu,
     toggle: toggleMenu,
   } = useMenuToggle();
 
+  function handleSignOut() {
+    closeMenu();
+    startTransition(() => {
+      navigate("/");
+      logout();
+    });
+  }
+
   const accountLink = isSignedIn ? (
-    <Link to="/my-page" className="navbar__my-page" onClick={closeMenu}>
-      My Page
-    </Link>
+    <>
+      <Link to="/my-page" className="navbar__my-page" onClick={closeMenu}>
+        My Page
+      </Link>
+      <button type="button" className="navbar__sign-out" onClick={handleSignOut}>
+        Sign out
+      </button>
+    </>
   ) : (
     <Link to="/login" className="navbar__signin" onClick={closeMenu}>
       Sign in

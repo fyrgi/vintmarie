@@ -1,0 +1,47 @@
+.orderSummary {
+    flex: 0 0 360px;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+}
+
+.orderSummary h2 {
+    font-size: 1.25rem;
+}
+
+.orderSummary dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.orderSummary dl > div {
+    display: flex;
+    justify-content: space-between;
+}
+
+.orderSummary dd {
+    margin: 0;
+}
+
+.total {
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #bdbdbd;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.checkoutButton {
+    padding: 0.875rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #222222;
+    color: #ffffff;
+    font-weight: 700;
+}

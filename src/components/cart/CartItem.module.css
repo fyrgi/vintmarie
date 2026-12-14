@@ -1,0 +1,40 @@
+.cartItem {
+    margin-top: 0.7rem;
+}
+
+.cardContent {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-top-style: solid;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.cardContent img {
+    width: 100px;
+}
+
+.cardCenter {
+    flex-grow: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.name {
+    font-size: 1.125rem;
+}
+
+.price {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.remove {
+    margin-top: auto;
+    padding: 0;
+    border-style: none;
+    background-color: transparent;
+    text-decoration: underline;
+}

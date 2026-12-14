@@ -39,9 +39,9 @@ export const product = [
         category: 'dresses',
         price: 449,
         discountPercentage: 5,
-        stock: 3,
+        stock: 0,
         tags: ['blue', 'sleeveless', 'tiered', 'summer', 'casual', 'featured'],
-        era: 'Contemporary (mockup)',
+        era: '1970s',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible signs of wear.',
@@ -70,7 +70,7 @@ export const product = [
           createdAt: '2026-12-07T10:00:00.000Z',
           updatedAt: '2026-12-07T10:00:00.000Z',
         },
-        images: [dress1],
+        images: [dress1, dress2, dress3, dress4],
         thumbnail: dress1,
       },
       {
@@ -82,7 +82,7 @@ export const product = [
         discountPercentage: 0,
         stock: 2,
         tags: ['red', 'polka-dot', 'sleeveless', 'patterned', 'casual'],
-        era: 'Contemporary (mockup)',
+        era: '1960s',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible damage.',
@@ -123,7 +123,7 @@ export const product = [
         discountPercentage: 0,
         stock: 4,
         tags: ['coral', 'pink', 'pleated', 'sleeveless', 'summer'],
-        era: 'Contemporary (mockup)',
+        era: '1980s',
         condition: {
           grade: 'B',
           note: 'Mockup condition: very good. Minor signs of previous use.',
@@ -164,7 +164,7 @@ export const product = [
         discountPercentage: 15,
         stock: 2,
         tags: ['yellow', 'patterned', 'sleeveless', 'summer', 'colourful', 'featured'],
-        era: 'Contemporary (mockup)',
+        era: '1970s',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible signs of wear.',
@@ -207,7 +207,7 @@ export const product = [
         discountPercentage: 0,
         stock: 5,
         tags: ['white', 'button-up', 'long-sleeve', 'classic', 'casual'],
-        era: 'Contemporary (mockup)',
+        era: '1990s',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible marks or damage.',
@@ -248,7 +248,7 @@ export const product = [
         discountPercentage: 0,
         stock: 3,
         tags: ['ivory', 'blouse', 'long-sleeve', 'elegant', 'neutral'],
-        era: 'Contemporary (mockup)',
+        era: '1980s',
         condition: {
           grade: 'B',
           note: 'Mockup condition: very good. Minor signs of previous use.',
@@ -289,7 +289,7 @@ export const product = [
         discountPercentage: 0,
         stock: 4,
         tags: ['white', 'collared', 'blouse', 'minimalist', 'classic'],
-        era: 'Contemporary (mockup)',
+        era: '2000s',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible signs of wear.',
@@ -330,7 +330,7 @@ export const product = [
         discountPercentage: 0,
         stock: 6,
         tags: ['black', 't-shirt', 'short-sleeve', 'basic', 'casual'],
-        era: 'Contemporary (mockup)',
+        era: '1990s',
         condition: {
           grade: 'B',
           note: 'Mockup condition: very good. Light signs of previous use.',
@@ -373,7 +373,7 @@ export const product = [
         discountPercentage: 0,
         stock: 3,
         tags: ['beige', 'flared', 'trousers', 'high-waisted', 'casual'],
-        era: 'Contemporary (mockup)',
+        era: '1970s',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible signs of wear.',
@@ -414,7 +414,7 @@ export const product = [
         discountPercentage: 0,
         stock: 2,
         tags: ['white', 'wide-leg', 'trousers', 'minimalist', 'summer'],
-        era: 'Contemporary (mockup)',
+        era: '1990s',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible marks or damage.',
@@ -455,7 +455,7 @@ export const product = [
         discountPercentage: 0,
         stock: 4,
         tags: ['black', 'flared', 'trousers', 'classic', 'versatile'],
-        era: 'Contemporary (mockup)',
+        era: '1980s',
         condition: {
           grade: 'B',
           note: 'Mockup condition: very good. Minor signs of previous use.',
@@ -496,7 +496,7 @@ export const product = [
         discountPercentage: 0,
         stock: 3,
         tags: ['dark-blue', 'denim', 'jeans', 'casual', 'classic'],
-        era: 'Contemporary (mockup)',
+        era: '2000s',
         condition: {
           grade: 'B',
           note: 'Mockup condition: very good. Light denim wear.',
@@ -539,7 +539,7 @@ export const product = [
         discountPercentage: 0,
         stock: 2,
         tags: ['navy', 'blazer', 'tailored', 'formal', 'classic'],
-        era: 'Contemporary (mockup)',
+        era: '1980s',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible damage.',
@@ -580,7 +580,7 @@ export const product = [
         discountPercentage: 0,
         stock: 3,
         tags: ['beige', 'blazer', 'tailored', 'neutral', 'smart-casual'],
-        era: 'Contemporary (mockup)',
+        era: '1990s',
         condition: {
           grade: 'B',
           note: 'Mockup condition: very good. Minor signs of previous use.',
@@ -621,7 +621,7 @@ export const product = [
         discountPercentage: 0,
         stock: 2,
         tags: ['cream', 'oversized', 'blazer', 'relaxed-fit', 'modern'],
-        era: 'Contemporary (mockup)',
+        era: 'Contemporary',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible signs of wear.',
@@ -662,7 +662,7 @@ export const product = [
         discountPercentage: 0,
         stock: 1,
         tags: ['brown', 'blazer', 'tailored', 'classic', 'autumn', 'featured'],
-        era: 'Contemporary (mockup)',
+        era: '1970s',
         condition: {
           grade: 'B',
           note: 'Mockup condition: very good. Light signs of previous use.',
@@ -705,7 +705,7 @@ export const product = [
         discountPercentage: 0,
         stock: 4,
         tags: ['pink', 'pleated', 'skirt', 'feminine', 'casual'],
-        era: 'Contemporary (mockup)',
+        era: '1980s',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible signs of wear.',
@@ -746,7 +746,7 @@ export const product = [
         discountPercentage: 0,
         stock: 3,
         tags: ['red', 'pleated', 'skirt', 'colourful', 'casual'],
-        era: 'Contemporary (mockup)',
+        era: '1970s',
         condition: {
           grade: 'B',
           note: 'Mockup condition: very good. Minor signs of previous use.',
@@ -787,7 +787,7 @@ export const product = [
         discountPercentage: 0,
         stock: 2,
         tags: ['brown', 'asymmetric', 'lace-detail', 'skirt', 'unique'],
-        era: 'Contemporary (mockup)',
+        era: '1960s',
         condition: {
           grade: 'B',
           note: 'Mockup condition: very good. Minor signs of previous use.',
@@ -828,7 +828,7 @@ export const product = [
         discountPercentage: 0,
         stock: 3,
         tags: ['pale-pink', 'long-skirt', 'flowing', 'casual', 'feminine', 'featured'],
-        era: 'Contemporary (mockup)',
+        era: '1990s',
         condition: {
           grade: 'A',
           note: 'Mockup condition: excellent. No visible signs of wear.',

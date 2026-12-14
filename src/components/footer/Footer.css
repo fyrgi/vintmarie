@@ -1,8 +1,8 @@
 .footer {
-    margin-top: 5rem;
+    margin-top: var(--space-3xl);
     text-align: center;
-    padding-block: 0.5rem;
-    padding-inline: 1rem;
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-md);
 }
 
 .footer p {
@@ -10,12 +10,12 @@
 }
 @media screen and (max-width: 768px) {
     .footer {
-        margin-top: 3.5rem;
+        margin-top: var(--space-2xl);
     }
 }
 
 @media screen and (max-width: 540px) {
     .footer {
-        margin-top: 2rem;
+        margin-top: var(--space-xl);
     }
 }

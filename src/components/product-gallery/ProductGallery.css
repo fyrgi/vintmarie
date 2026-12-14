@@ -1,0 +1,113 @@
+.product-gallery {
+  display: grid;
+  width: min(100%, 40rem);
+  min-width: 0;
+  gap: var(--space-md);
+}
+
+.product-gallery__main {
+  display: grid;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: min(70svh, 40rem);
+  overflow: hidden;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: white;
+}
+
+.product-gallery__main-image {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-gallery__thumbnails {
+  display: flex;
+  min-width: 0;
+  gap: var(--space-sm);
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.product-gallery__thumbnail {
+  flex: 0 0 4.5rem;
+  width: 4.5rem;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  opacity: 0.75;
+  scroll-snap-align: start;
+  transition:
+    border-color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.product-gallery__thumbnail:hover {
+  opacity: 1;
+}
+
+.product-gallery__thumbnail--active {
+  border-color: var(--color-brand-primary);
+  opacity: 1;
+}
+
+.product-gallery__thumbnail-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-gallery__thumbnail:focus-visible {
+  outline: 3px solid var(--color-brand-accent);
+  outline-offset: 2px;
+}
+
+.product-gallery__empty {
+  display: grid;
+  width: 100%;
+  min-height: 20rem;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .product-gallery {
+    width: 100%;
+    gap: var(--space-sm);
+  }
+
+  .product-gallery__main {
+    max-height: 62svh;
+  }
+
+  .product-gallery__thumbnails {
+    gap: var(--space-xs);
+  }
+
+  .product-gallery__thumbnail {
+    flex-basis: 3.75rem;
+    width: 3.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery__thumbnail {
+    transition: none;
+  }
+}

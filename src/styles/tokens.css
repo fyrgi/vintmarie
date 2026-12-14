@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Design Tokens — Vintage Clothing Shop
+   ========================================================================== */
+
+:root {
+    /* 1. Brand Color Palette */
+    --color-cream-paper: #f5efe6;
+    --color-warm-linen: #eadfd0;
+    --color-deep-bottle-green: #2f4a3a;
+    --color-terracotta-rose: #b5654a;
+    --color-mustard-gold: #c9a227;
+    --color-espresso-brown: #2b211c;
+    --color-taupe: #7a6a5d;
+
+    /* 2. Semantic Color Tokens */
+    --color-bg-page: var(--color-cream-paper);
+    --color-bg-surface: var(--color-warm-linen);
+    --color-bg-card: #faf6f0;
+
+    --color-text-primary: var(--color-espresso-brown);
+    --color-text-secondary: var(--color-taupe);
+    --color-text-inverse: var(--color-cream-paper);
+
+    --color-brand-primary: var(--color-deep-bottle-green);
+    --color-brand-primary-hover: #23382c;
+    --color-brand-accent: var(--color-terracotta-rose);
+    --color-brand-accent-hover: #9c533a;
+    --color-brand-highlight: var(--color-mustard-gold);
+
+    --color-border-subtle: rgba(122, 106, 93, 0.25);
+    --color-border-strong: var(--color-taupe);
+
+    /* 3. Typography */
+    --font-display: "Playfair Display", serif;
+    --font-body: "Plus Jakarta Sans", sans-serif;
+
+    /* Fluid Type Scale (1.25 Major Third ratio) */
+    --text-xs: 0.75rem; /* 12px — badges, legal, metadata */
+    --text-sm: 0.875rem; /* 14px — captions, secondary labels */
+    --text-base: 1rem; /* 16px — body copy, inputs */
+    --text-md: 1.125rem; /* 18px — lead text, product card titles */
+    --text-lg: 1.5rem; /* 24px — section subheadings */
+    --text-xl: 2rem; /* 32px — page titles */
+    --text-2xl: 2.75rem; /* 44px — hero headlines */
+
+    --leading-tight: 1.2;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.65;
+
+    /* 4. Spacing Scale (4px / 0.25rem base unit) */
+    --space-2xs: 0.25rem; /* 4px */
+    --space-xs: 0.5rem; /* 8px */
+    --space-sm: 0.75rem; /* 12px */
+    --space-md: 1rem; /* 16px */
+    --space-lg: 1.5rem; /* 24px */
+    --space-xl: 2rem; /* 32px */
+    --space-2xl: 3rem; /* 48px */
+    --space-3xl: 4.5rem; /* 72px */
+
+    /* 5. Layout, Radii & Elevation */
+    --container-max: 75rem; /* 1200px */
+    --sidebar-width: 15rem; /* 240px */
+
+    --radius-sm: 0.25rem; /* 4px — tags, inputs */
+    --radius-md: 0.5rem; /* 8px — buttons, product cards */
+    --radius-lg: 0.75rem; /* 12px — modals, banners */
+    --radius-full: 9999px; /* pills, icon buttons */
+
+    --shadow-sm: 0 2px 6px rgba(43, 33, 28, 0.06);
+    --shadow-md: 0 6px 16px rgba(43, 33, 28, 0.1);
+
+    /* 6. Motion */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+}

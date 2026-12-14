@@ -1,5 +1,5 @@
 .about-us {
-    padding: 1rem;
+    padding: var(--space-md);
 }
 
 .about-us__content {
@@ -7,10 +7,10 @@
     flex-direction: row-reverse;
     flex-wrap: wrap;
     align-items: stretch;
-    gap: 1rem;
+    gap: var(--space-md);
 
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--container-max);
     margin-inline: auto;
 }
 
@@ -19,7 +19,7 @@
     flex-shrink: 1;
     flex-basis: 40%;
 
-    margin-left: 1rem;
+    margin-left: var(--space-md);
 }
 
 .about-us__content img {
@@ -41,7 +41,7 @@
     .about-us__info {
         order: 1;
         margin-left: 0;
-        margin-bottom: 1rem;
+        margin-bottom: var(--space-md);
     }
 
     .about-us__content img {
