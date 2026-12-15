@@ -4,7 +4,7 @@ import Logo from "/images/vitmarie-logo.webp";
 import { Link, NavLink, useNavigate } from "react-router";
 import useMenuToggle from "./useMenuToggle";
 import { useAuth } from "../login/useAuth";
-import { useState } from "react";
+import { useCart } from "../cart/CartContext";
 
 export default function Navbar() {
   const { isLoggedIn: isSignedIn, logout } = useAuth();
@@ -23,7 +23,8 @@ export default function Navbar() {
     });
   }
 
-  const [cartAmount] = useState(0);
+  const cart = useCart();
+  const cartAmount = cart.length;
 
   const accountLink = isSignedIn ? (
     <>
