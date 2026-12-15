@@ -53,3 +53,13 @@
     outline-offset: 2px;
 }
 
+@media (max-width: 540px) {
+    .cart-item__content {
+        gap: 0.75rem;
+    }
+
+    .cart-item__content img {
+        width: 80px;
+    }
+}
+
