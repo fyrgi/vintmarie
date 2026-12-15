@@ -21,6 +21,7 @@ import AuthProvider from "./components/login/AuthProvider";
 import Register from "./routes/register/Register";
 import CartProvider from "./components/cart/CartProvider";
 import { FavoritesProvider } from "./context/FavoritesContext.jsx";
+import Terms from "./routes/terms/Terms";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -39,6 +40,7 @@ createRoot(document.getElementById("root")).render(
               <Route path="/register" element={<Register />} />
               <Route path="/my-page" element={<MyPage />} />
               <Route path="/about" element={<About />} />
+              <Route path="/terms" element={<Terms />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <Footer />
