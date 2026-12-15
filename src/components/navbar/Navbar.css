@@ -29,8 +29,13 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-xl);
-}
 
+
+}
+.navbar a, .navbar button{
+    text-decoration: none;
+    font-weight: bold;
+}
 .navbar__links .active {
     color: var(--color-brand-accent);
 }

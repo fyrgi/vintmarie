@@ -1,11 +1,11 @@
-.contact {
-    padding: var(--space-md);
-}
-
 .contact__content {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: var(--space-xl);
+
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
 }
 
 .contact__content h2 {

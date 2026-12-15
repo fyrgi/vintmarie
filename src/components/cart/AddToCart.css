@@ -1,0 +1,51 @@
+.product-details__add-to-cart {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-brand-primary);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.product-details__add-to-cart {
+  background: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+}
+
+.product-details__add-to-cart:hover:not(:disabled) {
+  border-color: var(--color-brand-primary-hover);
+  background: var(--color-brand-primary-hover);
+}
+
+/* Not in use to ensure some button consistency*/
+.add-to-cart {
+  min-height: var(--space-xl);
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--color-deep-bottle-green);
+  color: var(--color-text-inverse);
+}
+
+.add-to-cart:hover {
+  background: var(--color-deep-bottle-green);
+}
+
+.add-to-cart:focus-visible {
+  outline: 3px solid var(--color-brand-primary);
+  outline-offset: var(--space-xs);
+}
+
+.add-to-cart:disabled {
+  background: #ffffff;
+  border: 1px solid var(--color-deep-bottle-green);
+  color: var(--color-deep-bottle-green);
+  cursor: default;
+}

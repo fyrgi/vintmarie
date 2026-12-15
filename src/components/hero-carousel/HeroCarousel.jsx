@@ -8,7 +8,7 @@ import jacket1 from "../../assets/hero-slides/jacket-blazer.webp";
 
 const defaultSlides = [
   {
-    key: "brand",
+    id: "brand",
     eyebrow: "New season · Pre-loved",
     title: "Curated vintage, one piece at a time",
     subtitle:
@@ -18,7 +18,7 @@ const defaultSlides = [
     image: heroImage,
   },
   {
-    key: "featured",
+    id: "featured",
     eyebrow: "Featured · 5% off",
     title: "Blue Tiered Sundress",
     subtitle: "449 kr · Size M · Condition A",
@@ -27,25 +27,25 @@ const defaultSlides = [
     image: dress1,
   },
   {
-    key: "sale",
+    id: "sale",
     eyebrow: "Sale",
     title: "Up to 15% off selected pieces",
     subtitle: "A small edit of marked-down favourites — while they last.",
     cta: "Shop the sale",
-    href: "/products",
+    href: "/products?category=sale",
     image: dress4,
   },
   {
-    key: "jackets",
+    id: "jackets",
     eyebrow: "The Blazer Edit",
     title: "Tailored jackets for every season",
     subtitle: "Navy, beige, cream, and brown — structured layers that last.",
     cta: "Shop jackets",
-    href: "/products",
+    href: "/products?category=jackets",
     image: jacket1,
   },
   {
-    key: "values",
+    id: "values",
     eyebrow: "Why Vitmarie",
     title: "Secondhand, first choice",
     subtitle:
@@ -63,7 +63,7 @@ export default function HeroCarousel({
   return (
     <Carousel
       slides={slides.map((slide) => (
-        <HeroSlide key={slide.key} {...slide} />
+        <HeroSlide key={slide.id} {...slide} />
       ))}
       autoPlayInterval={autoPlayInterval}
     />

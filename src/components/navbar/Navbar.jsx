@@ -4,6 +4,7 @@ import Logo from "/images/vitmarie-logo.webp";
 import { Link, NavLink, useNavigate } from "react-router";
 import useMenuToggle from "./useMenuToggle";
 import { useAuth } from "../login/useAuth";
+import { useCart } from "../cart/CartContext";
 
 export default function Navbar() {
   const { isLoggedIn: isSignedIn, logout } = useAuth();
@@ -22,12 +23,19 @@ export default function Navbar() {
     });
   }
 
+  const cart = useCart();
+  const cartAmount = cart.length;
+
   const accountLink = isSignedIn ? (
     <>
       <Link to="/my-page" className="navbar__my-page" onClick={closeMenu}>
         My Page
       </Link>
-      <button type="button" className="navbar__sign-out" onClick={handleSignOut}>
+      <button
+        type="button"
+        className="navbar__sign-out"
+        onClick={handleSignOut}
+      >
         Sign out
       </button>
     </>
@@ -57,7 +65,7 @@ export default function Navbar() {
           About Us
         </NavLink>
         <NavLink to="/cart" onClick={closeMenu}>
-          Cart
+          Cart ({cartAmount})
         </NavLink>
       </div>
 

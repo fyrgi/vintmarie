@@ -1,8 +1,17 @@
 import { startTransition } from "react";
-import { useNavigate } from "react-router";
+import {
+  Navigate,
+  NavLink,
+  Route,
+  Routes,
+  useNavigate,
+} from "react-router";
 import { useAuth } from "../../components/login/useAuth";
 import ProtectedRoute from "../../components/login/ProtectedRoute";
+import AccountDetails from "../../components/account-details/AccountDetails";
 import Favorites from "../../components/favorites/Favorites";
+import OrderHistory from "../../components/order-history/OrderHistory";
+import "./MyPage.css";
 
 const mockInfo = {
   fullName: "Alex Andersson",
@@ -12,12 +21,12 @@ const mockInfo = {
   memberSince: "2026",
 };
 
-function MyPageContent() {
+
+function MyPageLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   function handleLogout() {
-    
     startTransition(() => {
       navigate("/");
       logout();
@@ -25,57 +34,52 @@ function MyPageContent() {
   }
 
   return (
-    <section className="my-page">
-      <h1>My Page</h1>
-      <p className="my-page__welcome">
-        Welcome, <strong>{user.userName}</strong>!
-      </p>
-      <section className="my-page__section" aria-labelledby="my-info-title">
-        <h2 id="my-info-title">My details</h2>
-        <dl className="my-page__info">
-          <div className="my-page__info-row">
-            <dt>Username</dt>
-            <dd>{user.userName}</dd>
-          </div>
-          <div className="my-page__info-row">
-            <dt>Name</dt>
-            <dd>{mockInfo.fullName}</dd>
-          </div>
-          <div className="my-page__info-row">
-            <dt>Email</dt>
-            <dd>{mockInfo.email}</dd>
-          </div>
-          <div className="my-page__info-row">
-            <dt>Phone</dt>
-            <dd>{mockInfo.phone}</dd>
-          </div>
-          <div className="my-page__info-row">
-            <dt>Address</dt>
-            <dd>{mockInfo.address}</dd>
-          </div>
-          <div className="my-page__info-row">
-            <dt>Member since</dt>
-            <dd>{mockInfo.memberSince}</dd>
-          </div>
-        </dl>
-        <p className="my-page__note">
-          The details above are made up, except for your username.
+    <main className="my-page">
+      <header className="my-page__header">
+        <h1>My Page</h1>
+        <p className="my-page__welcome">
+          Welcome, <strong>{user.userName}</strong>!
         </p>
-        <button type="button" className="my-page__logout" onClick={handleLogout}>
-          Sign out
-        </button>
-      </section>
+      </header>
 
-      <Favorites />
+      <div className="my-page__layout">
+        <nav className="my-page__nav" aria-label="My page sections">
+          <NavLink to="/my-page/details" className="my-page__nav-link">
+            My details
+          </NavLink>
+          <NavLink to="/my-page/favorites" className="my-page__nav-link">
+            Favorites
+          </NavLink>
+          <NavLink to="/my-page/orders" className="my-page__nav-link">
+            Order history
+          </NavLink>
 
-    </section>
+          <button
+            type="button"
+            className="my-page__signout"
+            onClick={handleLogout}
+          >
+            Sign out
+          </button>
+        </nav>
+
+        <div className="my-page__content">
+          <Routes>
+            <Route index element={<Navigate to="/my-page/details" replace />} />
+            <Route path="details" element={<AccountDetails user={user} accountInfo={mockInfo} />} />
+            <Route path="favorites" element={<Favorites />} />
+            <Route path="orders" element={<OrderHistory />} />
+          </Routes>
+        </div>
+      </div>
+    </main>
   );
 }
 
 export default function MyPage() {
   return (
     <ProtectedRoute>
-      <MyPageContent />
+      <MyPageLayout />
     </ProtectedRoute>
   );
 }
