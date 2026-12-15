@@ -29,6 +29,7 @@ export default function ThankYou() {
 
   const items = location.state?.items ?? [];
   const orderNumber = location.state?.orderNumber;
+  const order = location.state?.order;
   const subtotal = getSubtotal(items);
 
   // Show the shared 404 page when there is no order data for this address:
@@ -75,6 +76,7 @@ export default function ThankYou() {
           />
           {!isLoggedIn && <SaveDetails 
           customer={mockCustomers.guest}
+          order={order}
           />}
         </div>
         <Link to="/products" className="thank-you-page__button">Continue shopping</Link>
