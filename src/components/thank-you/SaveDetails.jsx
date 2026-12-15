@@ -32,7 +32,7 @@ export default function SaveDetails({ customer, order }) {
 
       if (logResult.success) {
 
-        navigate("/my-page", {
+        navigate("/my-page/orders", {
           state: { order },
         });
       } else {

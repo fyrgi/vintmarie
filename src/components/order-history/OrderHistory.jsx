@@ -1,12 +1,8 @@
 import "./OrderHistory.css";
 import { useOrderHistory } from "../../hooks/useOrderHistory.js";
-
-function formatPrice(price) {
-  return new Intl.NumberFormat("sv-SE", {
-    style: "currency",
-    currency: "SEK",
-  }).format(price);
-}
+import { formatPrice } from "../../utils/formatPrice";
+import { useEffect } from "react";
+import { useLocation } from "react-router";
 
 function formatDate(date) {
   return new Intl.DateTimeFormat("sv-SE", {
@@ -21,7 +17,17 @@ function OrderHistory() {
     count,
     storageError,
     refreshOrders,
+    addOrder,
   } = useOrderHistory();
+
+  const location = useLocation();
+  const newOrder = location.state?.order;
+
+  useEffect(() => {
+    if (newOrder) {
+      addOrder(newOrder);
+    }
+  }, [newOrder, addOrder]);
 
   return (
     <section className="order-history" aria-labelledby="order-history-title">
