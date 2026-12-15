@@ -20,6 +20,7 @@ import Navbar from "./components/navbar/Navbar";
 import AuthProvider from "./components/login/AuthProvider";
 import Register from "./routes/register/Register";
 import CartProvider from "./components/cart/CartProvider";
+import Terms from "./routes/terms/Terms";
 
 // FAVORITES: Provides shared favorites state throughout the application.
 // Must be inside AuthProvider because it uses useAuth().
@@ -52,6 +53,7 @@ createRoot(document.getElementById("root")).render(
                 <Route path="/register" element={<Register />} />
                 <Route path="/my-page" element={<MyPage />} />
                 <Route path="/about" element={<About />} />
+                <Route path="/terms" element={<Terms />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
               <Footer />
