@@ -64,7 +64,7 @@ export default function ThankYou() {
             <p>
               Even if this order isn't saved to your order history, it's placed and will be processed as usual. We'll send the order confirmation to your email.
             </p>
-            <Link to="/login" className="thank-you-page__notice-link">Log in</Link>
+            <Link to="/login" className="thank-you-page__notice-link" state={{ userName: mockCustomers.guest.email }}>Log in</Link>
           </div>
         )}
         <div className={`thank-you-page__columns ${isLoggedIn ? "thank-you-page__columns--single" : ""}`}>

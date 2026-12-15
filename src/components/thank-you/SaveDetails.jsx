@@ -23,7 +23,7 @@ export default function SaveDetails({ customer }) {
         </label>
         <button type="button" className="save-details__button">Create account</button>
         <p className="save-details__login">
-          Already have an account? <Link to="/login">Log in</Link>
+          Already have an account? <Link to="/login" state={{ userName: customer.email }}>Log in</Link>
         </p>
       </form>
 
