@@ -1,7 +1,10 @@
 import { Link } from 'react-router';
 import './SaveDetails.css';
+import { useState } from 'react';
 
-export default function SaveDetails() {
+export default function SaveDetails({ customer }) {
+  const [ userName, setUserName ] = useState(customer.email);
+  const [ password, setPassword ] = useState('');
   return (
     <section className="save-details">
       <h2>Save your details?</h2>
@@ -11,15 +14,17 @@ export default function SaveDetails() {
 
       <form className="save-details__form">
         <label className="save-details__field">
-          <span>Email</span>
-          <input type="email" name="email" placeholder="you@example.com" autoComplete="email" />
+          <span>User name</span>
+          <input type="text" name="userName" placeholder="you@example.com" autoComplete="username" value={ userName } onChange={e => setUserName(e.target.value)}/>
         </label>
         <label className="save-details__field">
           <span>Password</span>
-          <input type="password" name="password" placeholder="Choose a password" autoComplete="new-password" />
+          <input type="password" name="password" placeholder="Choose a password" autoComplete="new-password" value={ password } onChange={e => setPassword(e.target.value)}/>
         </label>
         <button type="button" className="save-details__button">Create account</button>
-        <p className="save-details__optional">It's optional. Your order is already placed.</p>
+        <p className="save-details__login">
+          Already have an account? <Link to="/login">Log in</Link>
+        </p>
       </form>
 
       <div className="save-details__help">

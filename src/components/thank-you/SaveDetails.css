@@ -65,10 +65,15 @@
   outline-offset: 2px;
 }
 
-.save-details__optional {
-  font-size: var(--text-xs);
+.save-details__login {
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
   text-align: center;
+}
+
+.save-details__login a {
+  color: var(--color-brand-primary);
+  font-weight: 700;
 }
 
 .save-details__help {
