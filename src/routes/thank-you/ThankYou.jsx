@@ -16,7 +16,7 @@ const mockCustomers = {
   },
   guest: {
     fullName: "Guest user",
-    email: "guest@example.com",
+    email: "maja.lindqvist@example.com",
     address: "Nygatan 5, 231 42 Trelleborg",
   },
 };
@@ -79,7 +79,14 @@ export default function ThankYou() {
           order={order}
           />}
         </div>
-        <Link to="/products" className="thank-you-page__button">Continue shopping</Link>
+        <div className="thank-you-page__actions">
+          {isLoggedIn && (
+            <Link to="/my-page/orders" className="thank-you-page__button thank-you-page__button--secondary">
+              View order history
+            </Link>
+          )}
+          <Link to="/products" className="thank-you-page__button">Continue shopping</Link>
+        </div>
       </div>
     </main>)
 }
