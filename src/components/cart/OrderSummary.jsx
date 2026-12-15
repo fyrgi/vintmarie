@@ -1,11 +1,9 @@
 import './OrderSummary.css';
 import { formatPrice } from '../../utils/formatPrice';
+import { getShipping, SHIPPING_COST, FREE_SHIPPING_FROM } from '../../utils/shipping';
 
-const SHIPPING_COST = 49;
-const FREE_SHIPPING_FROM = 500;
-
-export default function OrderSummary({ subtotal }) {
-  const shipping = subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_COST;
+export default function OrderSummary({ subtotal, onClick }) {
+  const shipping = getShipping(subtotal);
 
   return (
     <section className="order-summary">
@@ -27,7 +25,7 @@ export default function OrderSummary({ subtotal }) {
       <p className="order-summary__note">
         Free shipping on orders of {FREE_SHIPPING_FROM} kr or more. Otherwise, shipping costs {SHIPPING_COST} kr.
       </p>
-      <button type="button" className="order-summary__checkout">Checkout</button>
+      <button type="button" className="order-summary__checkout" onClick={onClick}>Checkout</button>
     </section>
   )
 }
