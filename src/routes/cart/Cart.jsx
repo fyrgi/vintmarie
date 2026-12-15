@@ -48,27 +48,27 @@ export default function Cart() {
     const orderNumber = Math.floor(Math.random() * 90000) + 10000;
     const formattedOrderNumber = `VTM-${orderNumber}`;
 
-    if (isLoggedIn) {
-      const order = {
-        id: formattedOrderNumber,
-        createdAt: new Date().toISOString(),
-        items: cartItems.map((item) => ({
-          productId: item.id,
-          title: item.title,
-          image: item.thumbnail || "",
-          size: {
-            tagged: item.size.tagged,
-            estimatedModern: item.size.estimatedModern,
-          },
-          quantity: 1,
-          unitPrice: getSalePrice(item),
-        })),
-        subtotal,
-        shipping: getShipping(subtotal),
-        total: subtotal + getShipping(subtotal),
-        status: "confirmed",
-      };
+    const order = {
+      id: formattedOrderNumber,
+      createdAt: new Date().toISOString(),
+      items: cartItems.map((item) => ({
+        productId: item.id,
+        title: item.title,
+        image: item.thumbnail || "",
+        size: {
+          tagged: item.size.tagged,
+          estimatedModern: item.size.estimatedModern,
+        },
+        quantity: 1,
+        unitPrice: getSalePrice(item),
+      })),
+      subtotal,
+      shipping: getShipping(subtotal),
+      total: subtotal + getShipping(subtotal),
+      status: "confirmed",
+    };
 
+    if (isLoggedIn) {
       const result = addOrder(order);
 
       if (!result.success) {
@@ -83,6 +83,7 @@ export default function Cart() {
       state: {
         items: cartItems,
         orderNumber: formattedOrderNumber,
+        order: order,
       },
     });
 
