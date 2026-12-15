@@ -68,11 +68,11 @@ export default function ProductCard({ product }) {
         <Link to={`/products/${product.id}`} className="product-card__link">
           <h3 className="product-card__title">{product.title}</h3>
         </Link>
-        <p className="product-card__availability">
+        {/*<p className="product-card__availability">
           {typeof product.stock === "number" && product.stock > 0
             ? `In stock (${product.stock})`
             : "Out of stock"}
-        </p>
+        </p>*/}
 
         <p className="product-card__price">
           {hasDiscount && (
