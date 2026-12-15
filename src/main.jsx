@@ -1,3 +1,4 @@
+
 import NotFound from "./routes/not-found/NotFound";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -39,20 +40,22 @@ createRoot(document.getElementById("root")).render(
               It makes the shared favorites state available to product cards,
               product pages and My Page. */}
           <FavoritesProvider>
-            <Navbar />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/products" element={<Products />} />
-              <Route path="/products/:id" element={<Product />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/thank-you/:orderNumber" element={<ThankYou />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/my-page" element={<MyPage />} />
-              <Route path="/about" element={<About />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-            <Footer />
+            <OrderHistoryProvider>
+              <Navbar />
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/products" element={<Products />} />
+                <Route path="/products/:id" element={<Product />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/thank-you/:orderNumber" element={<ThankYou />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/my-page" element={<MyPage />} />
+                <Route path="/about" element={<About />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+              <Footer />
+            </OrderHistoryProvider>
           </FavoritesProvider>
           {/* FAVORITES: end of the FavoritesProvider wrapper. */}
         </CartProvider>
