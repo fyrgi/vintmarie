@@ -54,7 +54,7 @@ export default function YourOrder({ subtotal, items, customer }) {
           </div>
           <div>
             <dt>Estimated delivery</dt>
-            <dd>Within 5 working days</dd>
+            <dd>2–5 working days</dd>
           </div>
         </dl>
         <p className="your-order__note">* We'll email you the tracking number when your order ships.</p>

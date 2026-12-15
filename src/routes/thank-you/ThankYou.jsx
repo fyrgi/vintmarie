@@ -11,10 +11,12 @@ import NotFound from "../not-found/NotFound";
 const mockCustomers = {
   loggedIn: {
     fullName: "Alex Andersson",
+    email: "alex.andersson@example.com",
     address: "Storgatan 12, 123 45 Stockholm",
   },
   guest: {
     fullName: "Guest user",
+    email: "guest@example.com",
     address: "Nygatan 5, 231 42 Trelleborg",
   },
 };
@@ -27,6 +29,7 @@ export default function ThankYou() {
 
   const items = location.state?.items ?? [];
   const orderNumber = location.state?.orderNumber;
+  const order = location.state?.order;
   const subtotal = getSubtotal(items);
 
   // Show the shared 404 page when there is no order data for this address:
@@ -48,13 +51,33 @@ export default function ThankYou() {
           <h1>Thank you for your order!</h1>
           <p className="thank-you-page__order-number">Order number: {orderNumber}</p>
         </div>
+        {!isLoggedIn && (
+          <div className="thank-you-page__notice" role="note">
+            <p className="thank-you-page__notice-title">Want to see this order in your order history?</p>
+            <p>
+              Create your account in the <strong>Save your details</strong> section, or log in if you already have an account, <strong>before you leave this page</strong>.
+              If you leave this page before you create an account or log in, the order can't be added to your account.
+            </p>
+            <p>
+              If you already have an account and log in, your username must be the email used for this order
+              ({mockCustomers.guest.email}). Otherwise it won't appear in your order history.
+            </p>
+            <p>
+              Even if this order isn't saved to your order history, it's placed and will be processed as usual. We'll send the order confirmation to your email.
+            </p>
+            <Link to="/login" className="thank-you-page__notice-link" state={{ userName: mockCustomers.guest.email }}>Log in</Link>
+          </div>
+        )}
         <div className={`thank-you-page__columns ${isLoggedIn ? "thank-you-page__columns--single" : ""}`}>
           <YourOrder
             subtotal={subtotal}
             items={items}
             customer={isLoggedIn ? mockCustomers.loggedIn : mockCustomers.guest}
           />
-          {!isLoggedIn && <SaveDetails />}
+          {!isLoggedIn && <SaveDetails 
+          customer={mockCustomers.guest}
+          order={order}
+          />}
         </div>
         <Link to="/products" className="thank-you-page__button">Continue shopping</Link>
       </div>
