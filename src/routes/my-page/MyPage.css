@@ -1,0 +1,129 @@
+/* ==========================================================================
+   My Page — base styling
+   Built on src/styles/tokens.css. Further polish can be layered on later.
+   ========================================================================== */
+
+.my-page {
+    width: min(100% - 2rem, var(--container-max));
+    margin-inline: auto;
+    padding-block: var(--space-2xl);
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.my-page__header {
+    margin-bottom: var(--space-xl);
+}
+
+.my-page__header h1 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+}
+
+.my-page__welcome {
+    margin: var(--space-xs) 0 0;
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+}
+
+.my-page__welcome strong {
+    color: var(--color-text-primary);
+}
+
+/* Sidebar + content ------------------------------------------------------- */
+
+.my-page__layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-xl);
+}
+
+.my-page__nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-md);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+}
+
+.my-page__nav-link {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.my-page__nav-link:hover {
+    background: var(--color-bg-surface);
+}
+
+.my-page__nav-link.active {
+    background: var(--color-brand-primary);
+    color: var(--color-text-inverse);
+}
+
+.my-page__signout {
+    margin-top: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-brand-accent);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-align: left;
+}
+
+.my-page__signout:hover {
+    background: var(--color-brand-accent);
+    color: var(--color-text-inverse);
+}
+
+.my-page__content {
+    min-width: 0;
+}
+
+/* The standalone sections already carry their own top margin; remove it
+   inside the layout so the content aligns with the sidebar. */
+.my-page__content .favorites,
+.my-page__content .order-history {
+    margin-top: 0;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .my-page__layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    .my-page__nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .my-page__nav-link {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .my-page__signout {
+        flex: 1 1 100%;
+        margin-top: var(--space-2xs);
+        text-align: center;
+    }
+}
