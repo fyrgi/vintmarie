@@ -68,6 +68,12 @@ export default function ProductCard({ product }) {
         <Link to={`/products/${product.id}`} className="product-card__link">
           <h3 className="product-card__title">{product.title}</h3>
         </Link>
+        {/*<p className="product-card__availability">
+          {typeof product.stock === "number" && product.stock > 0
+            ? `In stock (${product.stock})`
+            : "Out of stock"}
+        </p>*/}
+
         <p className="product-card__price">
           {hasDiscount && (
             <del className="product-card__old-price">
@@ -76,7 +82,7 @@ export default function ProductCard({ product }) {
           )}
           <span>{formatPrice(salePrice)}</span>
         </p>
-        <AddToCart productId={product.id}/>
+        <AddToCart productId={product.id} stock={product.stock} />
       </div>
     </article>
   );
