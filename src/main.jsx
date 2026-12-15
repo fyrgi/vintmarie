@@ -51,7 +51,7 @@ createRoot(document.getElementById("root")).render(
                 <Route path="/thank-you/:orderNumber" element={<ThankYou />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
-                <Route path="/my-page" element={<MyPage />} />
+                <Route path="/my-page/*" element={<MyPage />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="*" element={<NotFound />} />
