@@ -30,7 +30,6 @@ import { FavoritesProvider } from "./context/FavoritesContext.jsx";
 // ORDER HISTORY: Provides shared, user-specific order history throughout the app.
 // Must be inside AuthProvider because it reads the authenticated user.
 import { OrderHistoryProvider } from "./context/OrderHistoryProvider.jsx";
-import Terms from "./routes/terms/Terms";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
