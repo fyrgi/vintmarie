@@ -1,6 +1,14 @@
 
 import dress1 from '../assets/products/dress-001.jpg';
+import dress11 from '../assets/products/blue-dress-1.jpeg';
+import dress12 from '../assets/products/blue-dress-2.jpeg';
+import dress13 from '../assets/products/blue-dress-3.jpeg';
+import dress14 from '../assets/products/blue-dress-4.jpeg';
 import dress2 from '../assets/products/dress-002.jpg';
+import dress21 from '../assets/products/red-dress-dots-1.jpeg';
+import dress22 from '../assets/products/red-dress-dots-2.jpeg';
+import dress23 from '../assets/products/red-dress-dots-3.jpeg';
+import dress24 from '../assets/products/red-dress-dots-4.jpeg';
 import dress3 from '../assets/products/dress-003.jpg';
 import dress4 from '../assets/products/dress-004.jpg';
 
@@ -70,7 +78,7 @@ export const product = [
           createdAt: '2026-12-07T10:00:00.000Z',
           updatedAt: '2026-12-07T10:00:00.000Z',
         },
-        images: [dress1, dress2, dress3, dress4],
+        images: [dress1, dress11, dress12, dress13, dress14],
         thumbnail: dress1,
       },
       {
@@ -111,7 +119,7 @@ export const product = [
           createdAt: '2026-12-07T10:00:00.000Z',
           updatedAt: '2026-12-07T10:00:00.000Z',
         },
-        images: [dress2],
+        images: [dress2, dress21, dress22, dress23, dress24],
         thumbnail: dress2,
       },
       {
