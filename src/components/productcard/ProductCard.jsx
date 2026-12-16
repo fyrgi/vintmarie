@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import "./productcard.css";
 import { Link, useLocation, useNavigate } from "react-router";
 import AddToCart from "../cart/AddToCart";
@@ -10,16 +11,39 @@ export default function ProductCard({ product }) {
   const hasDiscount = product.discountPercentage > 0;
   const salePrice = getSalePrice(product);
   const { isLoggedIn } = useAuth();
-  const { isFavorite, toggleFavorite } = useFavorites();
+  const { addFavorite, isFavorite, toggleFavorite } = useFavorites();
   const navigate = useNavigate();
   const location = useLocation();
 
   const favorite = isFavorite(product.id);
+  const pendingFavoriteProductId = location.state?.favoriteProductId;
+
+  useEffect(() => {
+    if (!isLoggedIn || pendingFavoriteProductId !== product.id) return;
+
+    addFavorite(product.id);
+    navigate(`${location.pathname}${location.search}${location.hash}`, {
+      replace: true,
+      state: null,
+    });
+  }, [
+    addFavorite,
+    isLoggedIn,
+    location.hash,
+    location.pathname,
+    location.search,
+    navigate,
+    pendingFavoriteProductId,
+    product.id,
+  ]);
 
   function handleFavoriteClick() {
     if (!isLoggedIn) {
       navigate("/login", {
-        state: { from: `${location.pathname}${location.search}` },
+        state: {
+          from: `${location.pathname}${location.search}`,
+          favoriteProductId: product.id,
+        },
       });
       return;
     }
