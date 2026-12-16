@@ -9,16 +9,19 @@ export default function AboutUs() {
         <div className="about-us__info">
           <h2>About us</h2>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque
-            aspernatur consectetur architecto nemo nisi quod repudiandae maxime
-            expedita doloremque iste dolorem, sed laudantium. Velit expedita ad
-            nam provident sunt, perferendis libero dolorum a voluptatum laborum
-            accusantium ullam labore tempore veniam esse itaque at quia! Quis
-            modi dolor eaque earum nobis?
+            Vitmarie started with five friends, a shared love of old clothes and
+            far too many weekends spent at flea markets. Today we search estate
+            sales, attics and vintage fairs for garments that were made to last.
+            Every piece is cleaned, mended by hand where needed and measured
+            before it reaches our shop, so you know exactly what you get. We
+            believe the most sustainable garment is the one that already
+            exists, and that it deserves a new chapter.
           </p>
         </div>
-        <img src={imageOne} alt="" />
-        <img src={imageTwo} alt="" />
+        <div className="about-us__images">
+          <img src={imageOne} alt="" />
+          <img src={imageTwo} alt="" />
+        </div>
       </div>
     </section>
   );

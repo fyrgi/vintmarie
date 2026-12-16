@@ -104,3 +104,12 @@ textarea {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+
+#root{
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    min-height: 100vh;
+}

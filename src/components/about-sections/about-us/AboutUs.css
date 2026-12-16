@@ -1,58 +1,66 @@
 .about-us {
-    padding: var(--space-md);
+    padding-block: var(--space-3xl);
+    padding-inline: var(--space-md);
 }
 
 .about-us__content {
-    display: flex;
-    flex-direction: row-reverse;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: var(--space-md);
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(var(--space-lg), 4vw, var(--space-3xl));
+
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
 }
 
 .about-us__info {
-    flex-grow: 1;
-    flex-shrink: 1;
-    flex-basis: 40%;
-
-    margin-left: var(--space-md);
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
 }
 
-.about-us__content img {
-    flex-grow: 1;
-    flex-shrink: 1;
-    flex-basis: 20%;
+.about-us__info h2 {
+    font-size: clamp(var(--text-lg), 3vw, var(--text-xl));
+}
 
+.about-us__info p {
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+}
+
+.about-us__images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
     min-width: 0;
-    max-width: 25%;
+}
+
+.about-us__images img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    object-position: center;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
 }
 
 @media screen and (max-width: 768px) {
+    .about-us {
+        padding-block: var(--space-2xl);
+    }
+
     .about-us__content {
-        flex-direction: column;
-    }
-
-    .about-us__info {
-        order: 1;
-        margin-left: 0;
-        margin-bottom: var(--space-md);
-    }
-
-    .about-us__content img {
-        max-width: 100%;
-        order: 2;
-
-        &:last-of-type{
-            display: none;
-        }
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
     }
 }
 
 @media screen and (max-width: 540px) {
-    .about-us__content img {
-        flex-basis: 100%;
-        height: 220px;
+    .about-us {
+        padding-block: var(--space-xl);
+    }
+
+    .about-us__images {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

@@ -46,6 +46,18 @@
   outline-offset: 1px;
 }
 
+.save-details__message {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.save-details__message--error {
+  border-left: 3px solid var(--color-brand-accent);
+  background-color: var(--color-bg-card);
+  color: var(--color-brand-accent-hover);
+}
+
 .save-details__button {
   margin-top: var(--space-xs);
   padding: 0.875rem;
@@ -65,10 +77,15 @@
   outline-offset: 2px;
 }
 
-.save-details__optional {
-  font-size: var(--text-xs);
+.save-details__login {
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
   text-align: center;
+}
+
+.save-details__login a {
+  color: var(--color-brand-primary);
+  font-weight: 700;
 }
 
 .save-details__help {

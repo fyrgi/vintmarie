@@ -11,7 +11,7 @@ export default function LoginForm() {
   const location = useLocation();
   const redirectTo = location.state?.from ?? "/my-page";
 
-  const [userName, setUserName] = useState("");
+  const [userName, setUserName] = useState(location.state?.userName ?? "");
   const [userPassword, setUserPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
