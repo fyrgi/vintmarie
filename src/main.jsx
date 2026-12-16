@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import "./styles/fonts.css";
 import "./styles/tokens.css";
 import "./styles/index.css";
+import "./styles/utilities.css";
 
 import { BrowserRouter, Route, Routes } from "react-router";
 import About from "./routes/about/About";

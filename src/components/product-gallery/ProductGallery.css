@@ -70,10 +70,6 @@
   object-fit: cover;
 }
 
-.product-gallery__thumbnail:focus-visible {
-  outline: 3px solid var(--color-brand-accent);
-  outline-offset: 2px;
-}
 
 .product-gallery__empty {
   display: grid;

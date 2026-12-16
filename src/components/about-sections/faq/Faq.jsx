@@ -73,7 +73,7 @@ export default function Faq() {
 
   return (
     <section className="faq">
-      <div className="faq__content">
+      <div className="faq__content container">
         <h2>FAQ</h2>
         <div className="faq__columns">{columns}</div>
       </div>

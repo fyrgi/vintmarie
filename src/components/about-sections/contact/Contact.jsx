@@ -3,7 +3,7 @@ import "./Contact.css";
 export default function Contact() {
   return (
     <section className="contact" id="contact">
-      <div className="contact__content">
+      <div className="contact__content container">
       <h2>Contact us</h2>
         <form className="contact__form">
           <label className="contact__label">
@@ -18,7 +18,7 @@ export default function Contact() {
             Message
             <textarea name="message" id="message"></textarea>
           </label>
-          <input type="submit" value="Send" />
+          <input className="contact__submit" type="submit" value="Send" />
         </form>
         <div className="contact__info">
           <h3>Information</h3>

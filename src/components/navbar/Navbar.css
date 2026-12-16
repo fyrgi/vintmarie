@@ -146,7 +146,4 @@
     color: var(--color-brand-accent, #b5654a);
 }
 
-.navbar__sign-out:focus-visible {
-    outline: 3px solid var(--color-brand-accent, #b5654a);
-    outline-offset: 2px;
-}
+

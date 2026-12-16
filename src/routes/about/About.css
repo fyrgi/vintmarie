@@ -1,17 +1,4 @@
 .about-page {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3xl);
-}
-
-@media screen and (max-width: 768px) {
-    .about-page {
-        gap: var(--space-2xl);
-    }
-}
-
-@media screen and (max-width: 540px) {
-    .about-page {
-        gap: var(--space-xl);
-    }
 }

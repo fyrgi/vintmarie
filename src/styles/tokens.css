@@ -59,6 +59,8 @@
 
     /* 5. Layout, Radii & Elevation */
     --container-max: 75rem; /* 1200px */
+    --container-wide: 88rem; /* 1408px — wide product layout */
+    --container-narrow: 38rem; /* 608px — narrow content column */
     --sidebar-width: 15rem; /* 240px */
 
     --radius-sm: 0.25rem; /* 4px — tags, inputs */

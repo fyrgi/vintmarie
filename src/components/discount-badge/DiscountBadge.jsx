@@ -6,7 +6,7 @@ export default function DiscountBadge({ discountPercentage }) {
   }
 
   return (
-    <span className="discount-badge">
+    <span className="discount-badge badge badge--accent">
       -{discountPercentage}%
     </span>
   );

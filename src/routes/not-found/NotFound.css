@@ -8,7 +8,6 @@
 .not-found__content {
   display: grid;
   justify-items: center;
-  width: min(100%, 38rem);
   gap: var(--space-lg);
   text-align: center;
 }
@@ -33,29 +32,5 @@
 }
 
 .not-found__home-link {
-  display: inline-flex;
-  min-height: 3rem;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-sm) var(--space-xl);
-  border: 1px solid var(--color-brand-primary);
-  border-radius: var(--radius-sm);
-  background: var(--color-brand-primary);
-  color: var(--color-text-inverse);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
-}
-
-.not-found__home-link:hover {
-  border-color: var(--color-brand-primary-hover);
-  background: var(--color-brand-primary-hover);
-}
-
-.not-found__home-link:focus-visible {
-  outline: 3px solid var(--color-brand-accent);
-  outline-offset: 3px;
+  padding-inline: var(--space-xl);
 }

@@ -104,7 +104,7 @@ export default function Cart() {
         </div>
 
         {checkoutError && (
-          <p role="alert" className="cart-page__notice">
+          <p role="alert" className="cart-page__notice cart-page__notice--error">
             {checkoutError}
           </p>
         )}

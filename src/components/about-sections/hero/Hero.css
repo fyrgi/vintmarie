@@ -1,18 +1,14 @@
 .hero {
-    display: flex;
-    align-items: center;
-    min-height: 400px;
-    padding: var(--space-md);
-
+    padding-block: var(--space-3xl);
+    padding-inline: var(--space-md);
     background: var(--color-bg-surface);
 }
 
 .hero__content {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: center;
-    column-gap: var(--space-xl);
-    row-gap: var(--space-md);
+    gap: clamp(var(--space-lg), 4vw, var(--space-3xl));
 
     width: 100%;
     max-width: var(--container-max);
@@ -20,47 +16,52 @@
 }
 
 .hero__image {
-    flex-grow: 0;
-    flex-shrink: 0;
-    flex-basis: 40%;
-    width: 40%;
-    height: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
 }
 
 .hero__text {
-    flex-grow: 1;
-    flex-shrink: 1;
-    flex-basis: 0;
+    display: grid;
+    gap: var(--space-md);
     min-width: 0;
+}
+
+.hero__text h1 {
+    font-size: clamp(var(--text-xl), 4vw, var(--text-2xl));
+    color: var(--color-text-primary);
+}
+
+.hero__description {
+    max-width: 46ch;
+    color: var(--color-text-secondary);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
 }
 
 @media screen and (max-width: 768px) {
     .hero {
-        min-height: var(--space-3xl);
+        padding-block: var(--space-2xl);
     }
 
     .hero__content {
-        flex-direction: column;
-    }
-
-    .hero__image {
-        flex-grow: 0;
-        flex-shrink: 0;
-        flex-basis: auto;
-        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
     }
 
     .hero__text {
-        flex-grow: 0;
-        flex-shrink: 0;
-        flex-basis: auto;
-        width: 100%;
+        order: -1;
+    }
+
+    .hero__image {
+        aspect-ratio: 16 / 9;
     }
 }
 
 @media screen and (max-width: 540px) {
     .hero {
-        min-height: var(--space-3xl);
+        padding-block: var(--space-xl);
     }
 }

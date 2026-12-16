@@ -33,9 +33,10 @@ export default function RegisterForm() {
 
   return (
     <form className="register-form" onSubmit={handleSubmit} noValidate>
-      <div className="register-form__field">
-        <label htmlFor="register-userName">Username</label>
+      <div className="register-form__field form-field">
+        <label className="form-label" htmlFor="register-userName">Username</label>
         <input
+          className="form-input"
           id="register-userName"
           type="text"
           autoComplete="username"
@@ -45,9 +46,10 @@ export default function RegisterForm() {
         />
       </div>
 
-      <div className="register-form__field">
-        <label htmlFor="register-userPassword">Password</label>
+      <div className="register-form__field form-field">
+        <label className="form-label" htmlFor="register-userPassword">Password</label>
         <input
+          className="form-input"
           id="register-userPassword"
           type="password"
           autoComplete="new-password"
@@ -58,18 +60,18 @@ export default function RegisterForm() {
       </div>
 
       {errorMessage && (
-        <p className="register-form__message register-form__message--error" role="alert">
+        <p className="register-form__message register-form__message--error alert alert--error" role="alert">
           {errorMessage}
         </p>
       )}
 
       {isRegistered && (
-        <p className="register-form__message register-form__message--success" role="status">
+        <p className="register-form__message register-form__message--success alert alert--success" role="status">
           Your account has been created! You can now{" "}
           <Link to="/login">sign in</Link>.
         </p>
       )}
-      <button type="submit" className="register-form__submit">
+      <button type="submit" className="register-form__submit btn btn--primary">
         Create account
       </button>
     </form>

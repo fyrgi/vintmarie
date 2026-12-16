@@ -34,9 +34,10 @@ export default function LoginForm() {
   return (
 
     <form className="login-form" onSubmit={handleSubmit} noValidate>
-      <div className="login-form__field">
-        <label htmlFor="login-userName">Username</label>
+      <div className="login-form__field form-field">
+        <label className="form-label" htmlFor="login-userName">Username</label>
         <input
+          className="form-input"
           id="login-userName"
           type="text"
           autoComplete="username"
@@ -46,9 +47,10 @@ export default function LoginForm() {
         />
       </div>
 
-      <div className="login-form__field">
-        <label htmlFor="login-userPassword">Password</label>
+      <div className="login-form__field form-field">
+        <label className="form-label" htmlFor="login-userPassword">Password</label>
         <input
+          className="form-input"
           id="login-userPassword"
           type="password"
           autoComplete="current-password"
@@ -59,12 +61,12 @@ export default function LoginForm() {
       </div>
 
       {errorMessage && (
-        <p className="login-form__message login-form__message--error" role="alert">
+        <p className="login-form__message login-form__message--error alert alert--error" role="alert">
           {errorMessage}
         </p>
       )}
 
-      <button type="submit" className="login-form__submit">
+      <button type="submit" className="login-form__submit btn btn--primary">
         Sign in
       </button>
     </form>

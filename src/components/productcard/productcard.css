@@ -36,19 +36,6 @@
 
 .product-card__button {
   min-height: var(--space-xl);
-  border: 0;
-  border-radius: 0.25rem;
-  background: var(--color-deep-bottle-green);
-  color: var(--color-text-inverse);
-}
-
-.product-card__button:hover {
-  background: var(--color-deep-bottle-green);
-}
-
-.product-card__button:focus-visible {
-  outline: 3px solid var(--color-brand-primary);
-  outline-offset: var(--space-xs);
 }
 
 .product-card__link {
