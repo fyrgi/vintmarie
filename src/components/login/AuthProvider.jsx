@@ -1,12 +1,15 @@
 import { useMemo, useState } from "react";
 import { AuthContext } from "./AuthContext";
+import { readStorageItemWithMigration } from "../../utils/storageMigration";
 
-const USERS_KEY = "vitmarie_users";
-const USER_KEY = "vitmarie_user";
+const USERS_KEY = "vintmarie_users";
+const USER_KEY = "vintmarie_user";
+const LEGACY_USERS_KEY = "vitmarie_users";
+const LEGACY_USER_KEY = "vitmarie_user";
 
 function readUsers() {
   try {
-    const saved = localStorage.getItem(USERS_KEY);
+    const saved = readStorageItemWithMigration(USERS_KEY, LEGACY_USERS_KEY);
     return saved ? JSON.parse(saved) : [];
   } catch {
     return [];
@@ -19,7 +22,7 @@ function saveUsers(users) {
 
 function readLoggedInUser() {
   try {
-    const saved = localStorage.getItem(USER_KEY);
+    const saved = readStorageItemWithMigration(USER_KEY, LEGACY_USER_KEY);
     return saved ? JSON.parse(saved) : null;
   } catch {
     return null;

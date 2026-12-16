@@ -11,8 +11,10 @@ import {
   isValidOrder,
   removePendingGuestOrder,
 } from "../utils/orderStorage";
+import { readStorageItemWithMigration } from "../utils/storageMigration";
 
-const STORAGE_PREFIX = "vitmarie_orders_";
+const STORAGE_PREFIX = "vintmarie_orders_";
+const LEGACY_STORAGE_PREFIX = "vitmarie_orders_";
 
 function getStorageKey(userName) {
   return `${STORAGE_PREFIX}${encodeURIComponent(userName.toLowerCase())}`;
@@ -20,7 +22,10 @@ function getStorageKey(userName) {
 
 function readStoredOrders(storageKey) {
   try {
-    const saved = localStorage.getItem(storageKey);
+    const saved = readStorageItemWithMigration(
+      storageKey,
+      `${LEGACY_STORAGE_PREFIX}${storageKey.slice(STORAGE_PREFIX.length)}`,
+    );
 
     if (!saved) {
       return { success: true, records: [] };

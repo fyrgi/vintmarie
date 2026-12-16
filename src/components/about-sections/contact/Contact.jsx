@@ -24,7 +24,7 @@ export default function Contact() {
           <h3>Information</h3>
           <ul>
             <li>Address: Sömmerskegatan 12, 413 05 Göteborg</li>
-            <li>Email: hello@vitmarie.se</li>
+            <li>Email: hello@vintmarie.se</li>
             <li>Opening hours: Tue–Fri 11–18, Sat 11–16</li>
           </ul>
         </div>

@@ -15,7 +15,7 @@ export default function Home() {
   // as many sections as tagsToDisplay-rows with products > 0 are in the tagsToDisplay.js
   return (
     <main className="home">
-      <h1 className="home__title">Vitmarie — curated vintage clothing</h1>
+      <h1 className="home__title">Vintmarie — curated vintage clothing</h1>
       <HeroCarousel />
 
       {onSaleProducts.length > 0 && (

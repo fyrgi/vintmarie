@@ -46,7 +46,7 @@ const defaultSlides = [
   },
   {
     id: "values",
-    eyebrow: "Why Vitmarie",
+    eyebrow: "Why Vintmarie",
     title: "Secondhand, first choice",
     subtitle:
       "One-of-a-kind pieces, honestly graded and measured. 14-day returns.",

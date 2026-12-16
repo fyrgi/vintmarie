@@ -1,4 +1,7 @@
-const PENDING_ORDER_PREFIX = "vitmarie_pending_order_";
+import { readStorageItemWithMigration } from "./storageMigration";
+
+const PENDING_ORDER_PREFIX = "vintmarie_pending_order_";
+const LEGACY_PENDING_ORDER_PREFIX = "vitmarie_pending_order_";
 
 export function isValidOrder(order) {
   if (!order || typeof order !== "object" || Array.isArray(order)) {
@@ -90,7 +93,10 @@ export function savePendingGuestOrder(order) {
   try {
     const key = getPendingOrderKey(order.id);
     const serializedOrder = JSON.stringify(order);
-    const existing = localStorage.getItem(key);
+    const existing = readStorageItemWithMigration(
+      key,
+      `${LEGACY_PENDING_ORDER_PREFIX}${key.slice(PENDING_ORDER_PREFIX.length)}`,
+    );
 
     if (existing !== null) {
       if (existing === serializedOrder) {
@@ -117,7 +123,11 @@ export function savePendingGuestOrder(order) {
 
 export function getPendingGuestOrder(orderId) {
   try {
-    const saved = localStorage.getItem(getPendingOrderKey(orderId));
+    const key = getPendingOrderKey(orderId);
+    const saved = readStorageItemWithMigration(
+      key,
+      `${LEGACY_PENDING_ORDER_PREFIX}${key.slice(PENDING_ORDER_PREFIX.length)}`,
+    );
 
     if (!saved) {
       return { success: true, order: null };
@@ -147,7 +157,11 @@ export function getPendingGuestOrder(orderId) {
 
 export function removePendingGuestOrder(orderId) {
   try {
-    localStorage.removeItem(getPendingOrderKey(orderId));
+    const key = getPendingOrderKey(orderId);
+    localStorage.removeItem(key);
+    localStorage.removeItem(
+      `${LEGACY_PENDING_ORDER_PREFIX}${key.slice(PENDING_ORDER_PREFIX.length)}`,
+    );
     return { success: true };
   } catch (error) {
     console.error("Could not remove pending guest order:", error);

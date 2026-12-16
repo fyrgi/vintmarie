@@ -9,7 +9,7 @@ export default function AboutUs() {
         <div className="about-us__info">
           <h2>About us</h2>
           <p>
-            Vitmarie started with five friends, a shared love of old clothes and
+            Vintmarie started with five friends, a shared love of old clothes and
             far too many weekends spent at flea markets. Today we search estate
             sales, attics and vintage fairs for garments that were made to last.
             Every piece is cleaned, mended by hand where needed and measured

@@ -31,7 +31,7 @@ export default function Terms() {
         <h1 className="terms-page__title">Terms of purchase &amp; shipping</h1>
         <p className="terms-page__updated">Last updated: {LAST_UPDATED}</p>
         <p className="terms-page__intro">
-          These terms apply to all purchases made at Vitmarie. Please read
+          These terms apply to all purchases made at Vintmarie. Please read
           them carefully before placing your order. By completing a purchase
           you confirm that you have read and accept these terms.
         </p>
@@ -40,7 +40,7 @@ export default function Terms() {
       <aside className="terms-page__notice" aria-label="School project notice">
         <p className="terms-page__notice-title">This is a school project</p>
         <p className="terms-page__notice-text">
-          Vitmarie is a student project built in a frontend development
+          Vintmarie is a student project built in a frontend development
           course. All purchases are virtual: no payments are charged, no
           orders are processed and no items are shipped. The terms below show
           how a real online clothing store could present its conditions.
@@ -85,9 +85,9 @@ export default function Terms() {
         <section id="general" className="terms-page__section">
           <h2 className="terms-page__heading">1. General</h2>
           <p>
-            Vitmarie sells second-hand and vintage clothing online to
+            Vintmarie sells second-hand and vintage clothing online to
             consumers in Sweden. These terms, together with the information
-            given at checkout, form the agreement between you and Vitmarie.
+            given at checkout, form the agreement between you and Vintmarie.
           </p>
           <p>
             To shop with us you must be at least 18 years old, or have the

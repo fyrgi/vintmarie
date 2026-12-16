@@ -34,7 +34,7 @@ import { OrderHistoryProvider } from "./context/OrderHistoryProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AuthProvider>
         {/* CART: Provides shared cart state throughout the application. */}
         <CartProvider>

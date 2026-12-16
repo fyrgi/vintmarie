@@ -7,8 +7,10 @@ import {
 import { useAuth } from "../components/login/useAuth";
 import { product as productDb } from "../data/products";
 import { FavoritesContext } from "./FavoritesContext.js";
+import { readStorageItemWithMigration } from "../utils/storageMigration";
 
-const STORAGE_PREFIX = "vitmarie_favorites_";
+const STORAGE_PREFIX = "vintmarie_favorites_";
+const LEGACY_STORAGE_PREFIX = "vitmarie_favorites_";
 
 const validProductIds = new Set(
   productDb.flatMap((group) => group.products).map((item) => item.id),
@@ -22,7 +24,10 @@ function readFavorites(storageKey) {
   if (!storageKey) return [];
 
   try {
-    const saved = localStorage.getItem(storageKey);
+    const saved = readStorageItemWithMigration(
+      storageKey,
+      `${LEGACY_STORAGE_PREFIX}${storageKey.slice(STORAGE_PREFIX.length)}`,
+    );
     if (!saved) return [];
 
     const parsed = JSON.parse(saved);

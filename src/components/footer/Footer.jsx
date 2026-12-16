@@ -16,7 +16,7 @@ export default function Footer() {
           </li>
         </ul>
       </nav>
-      <p>© {new Date().getFullYear()} vitmarie. All rights reserved.</p>
+      <p>© {new Date().getFullYear()} vintmarie. All rights reserved.</p>
     </footer>
   )
 }
