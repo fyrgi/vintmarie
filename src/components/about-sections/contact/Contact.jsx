@@ -18,7 +18,7 @@ export default function Contact() {
             Message
             <textarea name="message" id="message"></textarea>
           </label>
-          <input type="submit" value="Send" />
+          <input className="contact__submit" type="submit" value="Send" />
         </form>
         <div className="contact__info">
           <h3>Information</h3>

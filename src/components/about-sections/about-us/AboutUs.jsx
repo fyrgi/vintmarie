@@ -18,8 +18,10 @@ export default function AboutUs() {
             exists, and that it deserves a new chapter.
           </p>
         </div>
-        <img src={imageOne} alt="" />
-        <img src={imageTwo} alt="" />
+        <div className="about-us__images">
+          <img src={imageOne} alt="" />
+          <img src={imageTwo} alt="" />
+        </div>
       </div>
     </section>
   );
