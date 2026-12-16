@@ -23,15 +23,17 @@ export default function Home() {
           className="home__products"
           aria-labelledby="on-sale-products-heading"
         >
-          <h2 id="on-sale-products-heading">On Sale</h2>
-          <div className="home__grid">
-            {onSaleProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            )).slice(0, 4)}
+          <div className="home__products-inner">
+            <h2 id="on-sale-products-heading">On Sale</h2>
+            <div className="home__grid">
+              {onSaleProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              )).slice(0, 4)}
+            </div>
+            <Link className="home__view-all" to="/products?onSale=true">
+              View all discounted items
+            </Link>
           </div>
-          <Link className="home__view-all" to="/products?onSale=true">
-            View all discounted items
-          </Link>
         </section>
       )}
 
@@ -52,11 +54,13 @@ export default function Home() {
             className="home__products"
             aria-labelledby={headingId}
           >
-            <h2 id={headingId}>{displayName}</h2>
-            <div className="home__grid">
-              {productsToShow.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+            <div className="home__products-inner">
+              <h2 id={headingId}>{displayName}</h2>
+              <div className="home__grid">
+                {productsToShow.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
             </div>
           </section>
         );
