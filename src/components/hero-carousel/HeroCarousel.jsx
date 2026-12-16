@@ -32,7 +32,7 @@ const defaultSlides = [
     title: "Up to 15% off selected pieces",
     subtitle: "A small edit of marked-down favourites — while they last.",
     cta: "Shop the sale",
-    href: "/products?category=sale",
+    href: "/products?onSale=true",
     image: dress4,
   },
   {

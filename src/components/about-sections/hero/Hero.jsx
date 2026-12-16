@@ -7,11 +7,10 @@ export default function Hero() {
       <div className="hero__content">
         <img className="hero__image" src={heroImage} alt="" />
         <div className="hero__text">
-          <h1>Hero lorem ipsum</h1>
+          <h1>Vintage with a story</h1>
           <p className="hero__description">
-            Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-            Dignissimos tempora unde porro.
-          </p>
+            Hand-picked, carefully restored garments from past decades, 
+            ready for a second life in your wardrobe.</p>
         </div>
       </div>
     </section>

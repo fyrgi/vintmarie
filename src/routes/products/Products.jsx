@@ -5,6 +5,7 @@ import CategoriesSidebar from "../../components/categories-sidebar/CategoriesSid
 import ProductCard from "../../components/productcard/ProductCard";
 import SearchBar from "../../components/search-bar/SearchBar";
 import { product } from "../../data/products";
+import { getOnSaleProducts } from "../../utils/getOnSaleProducts";
 import styles from "./Products.module.css";
 
 function normalizeSearchText(value) {
@@ -81,6 +82,7 @@ export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategory = searchParams.get("category") ?? "all";
   const [searchQuery, setSearchQuery] = useState("");
+  const showOnlyOnSale = searchParams.get("onSale") === "true";
 
   function handleCategoryChange(category) {
     const nextSearchParams = new URLSearchParams(searchParams);
@@ -89,6 +91,18 @@ export default function Products() {
       nextSearchParams.delete("category");
     } else {
       nextSearchParams.set("category", category);
+    }
+
+    setSearchParams(nextSearchParams);
+  }
+
+  function handleOnSaleChange(checked) {
+    const nextSearchParams = new URLSearchParams(searchParams);
+
+    if (checked) {
+      nextSearchParams.set("onSale", "true");
+    } else {
+      nextSearchParams.delete("onSale");
     }
 
     setSearchParams(nextSearchParams);
@@ -129,23 +143,29 @@ export default function Products() {
       .split(/\s+/)
       .filter(Boolean);
 
-    return allProducts.filter((item) => {
-      const matchesCategory =
+    const categoryProducts = allProducts.filter(
+      (item) =>
         activeCategory === "all" ||
-        item.category === activeCategory;
+        item.category === activeCategory,
+    );
+    const saleFilteredProducts = showOnlyOnSale
+      ? getOnSaleProducts(categoryProducts)
+      : categoryProducts;
 
-      return (
-        matchesCategory &&
-        matchesSearch(item, searchTerms)
-      );
-    });
-  }, [allProducts, activeCategory, normalizedSearchQuery]);
+    return saleFilteredProducts.filter((item) =>
+      matchesSearch(item, searchTerms),
+    );
+  }, [allProducts, activeCategory, normalizedSearchQuery, showOnlyOnSale]);
 
   const emptyMessage = normalizedSearchQuery
     ? activeCategory === "all"
       ? "No products match your search."
       : "No products match your search in this category."
-    : "No products found in this category.";
+    : showOnlyOnSale
+      ? activeCategory === "all"
+        ? "No products are currently on sale."
+        : "No products on sale in this category."
+      : "No products found in this category.";
 
   return (
     <main className={styles.productsPage}>
@@ -157,6 +177,8 @@ export default function Products() {
           selectedCategory={activeCategory}
           onCategoryChange={handleCategoryChange}
           categoryCounts={categoryCounts}
+          showOnlyOnSale={showOnlyOnSale}
+          onShowOnlyOnSaleChange={handleOnSaleChange}
         />
 
         <section
@@ -171,10 +193,17 @@ export default function Products() {
 
           <div className={styles.resultsHeader}>
             <h2 className={styles.resultsTitle}>
-              {activeCategory === "all"
-                ? "All Products"
-                : activeCategory.charAt(0).toUpperCase() +
-                  activeCategory.slice(1)}
+              {showOnlyOnSale
+                ? activeCategory === "all"
+                  ? "On Sale"
+                  : `On Sale — ${
+                      activeCategory.charAt(0).toUpperCase() +
+                      activeCategory.slice(1)
+                    }`
+                : activeCategory === "all"
+                  ? "All Products"
+                  : activeCategory.charAt(0).toUpperCase() +
+                    activeCategory.slice(1)}
             </h2>
 
             <p className={styles.productCount} aria-live="polite">

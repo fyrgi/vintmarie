@@ -6,6 +6,8 @@ export default function CategoriesSidebar({
   selectedCategory = "all",
   onCategoryChange,
   categoryCounts = {},
+  showOnlyOnSale = false,
+  onShowOnlyOnSaleChange,
 }) {
   const categoryOptions = [
     { id: "all", label: "All Products" },
@@ -21,7 +23,6 @@ export default function CategoriesSidebar({
       aria-label="Product categories"
     >
       <h2 className={styles.title}>Categories</h2>
-
       <nav aria-label="Filter products by category">
         <ul className={styles.list}>
           {categoryOptions.map((category) => (
@@ -49,6 +50,18 @@ export default function CategoriesSidebar({
           ))}
         </ul>
       </nav>
+      {onShowOnlyOnSaleChange && (
+        <label className={styles.saleFilter}>
+          <input
+            type="checkbox"
+            checked={showOnlyOnSale}
+            onChange={(event) =>
+              onShowOnlyOnSaleChange(event.target.checked)
+            }
+          />
+          <span>Show only on sale items</span>
+        </label>
+      )}
     </aside>
   );
 }

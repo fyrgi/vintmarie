@@ -1,5 +1,5 @@
 .footer {
-    margin-top: var(--space-3xl);
+    margin-top: auto;
     text-align: center;
     padding-block: var(--space-xs);
     padding-inline: var(--space-md);

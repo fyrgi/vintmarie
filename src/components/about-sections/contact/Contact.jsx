@@ -23,8 +23,9 @@ export default function Contact() {
         <div className="contact__info">
           <h3>Information</h3>
           <ul>
-            <li>Address: Loremipsumstreet 4</li>
-            <li>etc...</li>
+            <li>Address: Sömmerskegatan 12, 413 05 Göteborg</li>
+            <li>Email: hello@vitmarie.se</li>
+            <li>Opening hours: Tue–Fri 11–18, Sat 11–16</li>
           </ul>
         </div>
       </div>
