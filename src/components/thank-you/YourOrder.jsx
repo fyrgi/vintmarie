@@ -1,21 +1,17 @@
-import { formatPrice } from '../../utils/formatPrice';
-import { getSalePrice } from '../../utils/getSalePrice';
-import { getShipping } from '../../utils/shipping';
-import CartItem from '../cart/CartItem';
-import './YourOrder.css';
+import { formatPrice } from "../../utils/formatPrice";
+import CartItem from "../cart/CartItem";
+import "./YourOrder.css";
 
-export default function YourOrder({ subtotal, items, customer }) {
-  const shipping = getShipping(subtotal);
-
-  const listItems = items.map(ci =>
+export default function YourOrder({ order }) {
+  const listItems = order.items.map((item, index) => (
     <CartItem
-      key={ci.id}
-      thumbnail={ci.thumbnail}
-      title={ci.title}
-      price={getSalePrice(ci)}
-      size={ci.size.tagged}
+      key={`${order.id}-${item.productId}-${index}`}
+      thumbnail={item.image}
+      title={item.title}
+      price={item.unitPrice}
+      size={item.size.tagged}
     />
-  )
+  ));
 
   return (
     <section className="your-order">
@@ -26,39 +22,23 @@ export default function YourOrder({ subtotal, items, customer }) {
       <dl className="your-order__summary">
         <div>
           <dt>Subtotal</dt>
-          <dd>{formatPrice(subtotal)}</dd>
+          <dd>{formatPrice(order.subtotal)}</dd>
         </div>
         <div>
           <dt>Shipping</dt>
-          <dd>{shipping === 0 ? "Free" : formatPrice(shipping)}</dd>
+          <dd>
+            {order.shipping === 0 ? "Free" : formatPrice(order.shipping)}
+          </dd>
         </div>
         <div className="your-order__total">
           <dt>Total paid</dt>
-          <dd>{formatPrice(subtotal + shipping)}</dd>
+          <dd>{formatPrice(order.total)}</dd>
         </div>
       </dl>
       <div className="your-order__delivery">
-        <h3>Delivery details</h3>
-        <dl className="your-order__details">
-          <div>
-            <dt>Name</dt>
-            <dd>{customer.fullName}</dd>
-          </div>
-          <div>
-            <dt>Address</dt>
-            <dd>{customer.address}</dd>
-          </div>
-          <div>
-            <dt>Delivery</dt>
-            <dd>Pickup point near your address</dd>
-          </div>
-          <div>
-            <dt>Estimated delivery</dt>
-            <dd>2–5 working days</dd>
-          </div>
-        </dl>
-        <p className="your-order__note">* We'll email you the tracking number when your order ships.</p>
+        <h3>Delivery</h3>
+        <p>Delivery details are not collected in this demo checkout.</p>
       </div>
     </section>
-  )
+  );
 }

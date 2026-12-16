@@ -10,6 +10,7 @@ import { product } from "../../data/products";
 import { getSalePrice } from "../../utils/getSalePrice";
 import { getSubtotal } from "../../utils/getSubtotal";
 import { getShipping } from "../../utils/shipping";
+import { savePendingGuestOrder } from "../../utils/orderStorage";
 
 export default function Cart() {
   const cart = useCart();
@@ -77,15 +78,18 @@ export default function Cart() {
         );
         return;
       }
+    } else {
+      const result = savePendingGuestOrder(order);
+
+      if (!result.success) {
+        setCheckoutError(
+          result.message || "Your order could not be saved. Please try again.",
+        );
+        return;
+      }
     }
 
-    navigate(`/thank-you/${orderNumber}`, {
-      state: {
-        items: cartItems,
-        orderNumber: formattedOrderNumber,
-        order: order,
-      },
-    });
+    navigate(`/thank-you/${orderNumber}`);
 
     setCart([]);
   }
