@@ -1,0 +1,101 @@
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+.carousel__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+}
+
+/* Navigation Arrows */
+.carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-inverse);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  text-shadow: 0 1px 6px rgba(43, 33, 28, 0.8);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.carousel__btn:hover {
+  opacity: 0.8;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel__btn:focus-visible {
+  outline: 2px solid var(--color-mustard-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.carousel__btn--prev {
+  left: 16px;
+}
+
+.carousel__btn--next {
+  right: 16px;
+}
+
+@media screen and (max-width: 768px) {
+  .carousel__btn {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+
+  .carousel__btn:hover {
+    transform: scale(1.1);
+  }
+}
+
+/* Pagination Dots */
+.carousel__dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.carousel__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-text-inverse);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.carousel__dot--active {
+  background: var(--color-text-inverse);
+  transform: scale(1.2);
+}

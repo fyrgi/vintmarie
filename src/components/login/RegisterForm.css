@@ -1,0 +1,14 @@
+.register-form {
+    display: grid;
+    gap: var(--space-md, 1rem);
+}
+
+.register-form__submit {
+    margin-top: var(--space-xs, 0.5rem);
+}
+
+.register-form__message a {
+    color: inherit;
+    font-weight: 600;
+    text-underline-offset: 0.15em;
+}

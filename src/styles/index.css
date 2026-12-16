@@ -7,20 +7,19 @@
     box-sizing: border-box;
 }
 
-
+:where(body) {
+    margin: 0;
+    line-height: 1.6;
+}
 
 :where(h1, h2, h3, h4, p, figure, blockquote, dl, dd) {
     margin: 0;
 }
 
-
-
 :where(ul, ol) {
     margin: 0;
     padding-inline-start: 1.5em;
 }
-
-
 
 img,
 picture,
@@ -31,23 +30,19 @@ svg {
     max-width: 100%;
 }
 
-
-
 img,
 video {
     height: auto;
 }
 
-
-
 button,
 input,
 select,
-textarea {
+textarea,
+label {
     font: inherit;
+    line-height: 1;
 }
-
-
 
 button,
 [type="button"],
@@ -56,26 +51,48 @@ button,
     cursor: pointer;
 }
 
-
-
 textarea {
     resize: vertical;
 }
-
-
 
 :where(a) {
     color: inherit;
 }
 
-
+:where(p) {
+    max-width: 80ch;
+}
 
 :where(table) {
     border-collapse: collapse;
     border-spacing: 0;
 }
 
+:where(body) {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    letter-spacing: 0.03em;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-page);
+}
 
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    letter-spacing: 0.05em;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
 
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -86,4 +103,13 @@ textarea {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+
+
+#root{
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    min-height: 100vh;
 }
