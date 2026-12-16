@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/webp" href="/vintmarie/images/vintmarie-logo.webp" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>vintmarie</title>
+        <link
+            rel="preload"
+            href="/vintmarie/fonts/playfair-display-latin-600-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/vintmarie/fonts/plus-jakarta-sans-latin-400-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+      <script type="module" crossorigin src="/vintmarie/assets/index-DQyGyTrb.js"></script>
+      <link rel="stylesheet" crossorigin href="/vintmarie/assets/index-Dg0kg7Iy.css">
+    </head>
+    <body>
+        <div id="root"></div>
+        <script>
+            const redirect = new URLSearchParams(window.location.search).get("redirect");
+            if (redirect && redirect.startsWith("/vintmarie/")) {
+                window.history.replaceState(null, "", redirect);
+            }
+        </script>
+    </body>
+</html>
