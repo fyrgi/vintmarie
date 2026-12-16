@@ -10,6 +10,7 @@ export default function LoginForm() {
 
   const location = useLocation();
   const redirectTo = location.state?.from ?? "/my-page";
+  const favoriteProductId = location.state?.favoriteProductId;
 
   const [userName, setUserName] = useState(location.state?.userName ?? "");
   const [userPassword, setUserPassword] = useState("");
@@ -22,8 +23,12 @@ export default function LoginForm() {
     const result = login(userName, userPassword);
 
     if (result.success) {
-
-      navigate(redirectTo, { replace: true });
+      navigate(redirectTo, {
+        replace: true,
+        state: Number.isSafeInteger(favoriteProductId)
+          ? { favoriteProductId }
+          : null,
+      });
     } else {
 
       setErrorMessage(result.message);

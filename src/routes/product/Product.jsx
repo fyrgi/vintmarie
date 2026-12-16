@@ -1,4 +1,5 @@
 
+import { useEffect } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { useAuth } from "../../components/login/useAuth";
 import { useFavorites } from "../../hooks/useFavorites";
@@ -17,10 +18,37 @@ export default function Product() {
   const navigate = useNavigate();
   const location = useLocation();
   const { isLoggedIn } = useAuth();
-  const { isFavorite, toggleFavorite } = useFavorites();
+  const { addFavorite, isFavorite, toggleFavorite } = useFavorites();
 
   const productsList = productDb.flatMap((group) => group.products);
   const product = productsList.find((item) => item.id === Number(id));
+  const productId = product?.id;
+  const pendingFavoriteProductId = location.state?.favoriteProductId;
+
+  useEffect(() => {
+    if (
+      !isLoggedIn ||
+      productId === undefined ||
+      pendingFavoriteProductId !== productId
+    ) {
+      return;
+    }
+
+    addFavorite(productId);
+    navigate(`${location.pathname}${location.search}${location.hash}`, {
+      replace: true,
+      state: null,
+    });
+  }, [
+    addFavorite,
+    isLoggedIn,
+    location.hash,
+    location.pathname,
+    location.search,
+    navigate,
+    pendingFavoriteProductId,
+    productId,
+  ]);
 
   function handleCategoryChange(category) {
     const destination =
@@ -39,7 +67,10 @@ export default function Product() {
   function handleFavoriteClick() {
     if (!isLoggedIn) {
       navigate("/login", {
-        state: { from: `${location.pathname}${location.search}` },
+        state: {
+          from: `${location.pathname}${location.search}`,
+          favoriteProductId: product.id,
+        },
       });
       return;
     }
