@@ -64,7 +64,7 @@ set the Vite build output to `docs/`, or add a workflow triggered by pushes to
 
 ## Project background and contributors
 
-Vintmarie began as a student frontend-development project developed by:
+Vintmarie is a student frontend-development project developed by:
 
 - [Anastasiya Lakhmakova](https://github.com/alakhmakova/)
 - [Ida-Sofie Karlsson](https://github.com/IdaSofieKarlsson)
@@ -72,4 +72,5 @@ Vintmarie began as a student frontend-development project developed by:
 - [Johannes Hernehult](https://github.com/johannes-hernehult)
 - [Rositsa Nikolova](https://github.com/fyrgi)
 
-under the lead of Ömer F. Sözcü.
+under the lead of Ömer F. Sözcü within the course AI-driven frontend development course at
+Lexicon Malmö 2026
