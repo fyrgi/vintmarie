@@ -1,16 +1,19 @@
-import { Link, useNavigate } from "react-router";
 import "./SaveDetails.css";
 import { useState } from "react";
 import { useAuth } from "../login/useAuth";
+import { useOrderHistory } from "../../hooks/useOrderHistory";
 
-export default function SaveDetails({ customer, order }) {
-  const [userName, setUserName] = useState(customer.email);
+export default function SaveDetails({
+  isLoggedIn,
+  onRetryClaim,
+}) {
+  const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
   const { register, login } = useAuth();
+  const { storageError } = useOrderHistory();
   const [errorMessage, setErrorMessage] = useState("");
-  const navigate = useNavigate();
+  const [mode, setMode] = useState("register");
 
-  // Hide the error as soon as the user starts fixing the form.
   function handleUserNameChange(e) {
     setUserName(e.target.value);
     setErrorMessage("");
@@ -24,59 +27,122 @@ export default function SaveDetails({ customer, order }) {
   function handleSubmit(e) {
     e.preventDefault();
 
-    const regResult = register(userName, password);
+    if (mode === "register") {
+      const registerResult = register(userName, password);
 
-    if (regResult.success) {
-      setErrorMessage("");
-      const logResult = login(userName, password);
-
-      if (logResult.success) {
-
-        navigate("/my-page/orders", {
-          state: { order },
-        });
-      } else {
-        setErrorMessage("Your account was created, but we couldn't log you in. Please log in.");
-        setPassword("");
+      if (!registerResult.success) {
+        setErrorMessage(registerResult.message);
+        return;
       }
-    } else {
-      setErrorMessage(regResult.message);
     }
+
+    const loginResult = login(userName, password);
+
+    if (loginResult.success) {
+      setErrorMessage("");
+    } else {
+      setErrorMessage(loginResult.message);
+      setPassword("");
+    }
+  }
+
+  if (isLoggedIn) {
+    return (
+      <section className="save-details" aria-live="polite">
+        <h2>
+          {storageError
+            ? "Order not saved yet"
+            : "Saving your order"}
+        </h2>
+        <p className="save-details__text">
+          {storageError
+            ? storageError
+            : "Adding this order to your account."}
+        </p>
+        {storageError && (
+          <button
+            type="button"
+            className="save-details__button"
+            onClick={onRetryClaim}
+          >
+            Try again
+          </button>
+        )}
+      </section>
+    );
   }
 
   return (
     <section className="save-details">
-      <h2>Save your details?</h2>
+      <h2>Save this order to an account</h2>
       <p className="save-details__text">
-        Create an account to track this order, save favorites and check out faster next time.
+        Sign in or create an account to add this order to your order history.
       </p>
 
       <form className="save-details__form" onSubmit={handleSubmit}>
+        <div
+          className="save-details__mode-switch"
+          role="group"
+          aria-label="Account action"
+        >
+          <button
+            type="button"
+            className={mode === "register" ? "is-active" : ""}
+            aria-pressed={mode === "register"}
+            onClick={() => {
+              setMode("register");
+              setErrorMessage("");
+            }}
+          >
+            Create account
+          </button>
+          <button
+            type="button"
+            className={mode === "login" ? "is-active" : ""}
+            aria-pressed={mode === "login"}
+            onClick={() => {
+              setMode("login");
+              setErrorMessage("");
+            }}
+          >
+            Sign in
+          </button>
+        </div>
         <label className="save-details__field">
-          <span>User name</span>
-          <input type="text" name="userName" placeholder="you@example.com" autoComplete="username" value={userName} onChange={handleUserNameChange} />
+          <span>Username</span>
+          <input
+            type="text"
+            name="userName"
+            autoComplete="username"
+            value={userName}
+            onChange={handleUserNameChange}
+            required
+          />
         </label>
         <label className="save-details__field">
           <span>Password</span>
-          <input type="password" name="password" placeholder="Choose a password" autoComplete="new-password" value={password} onChange={handlePasswordChange} />
+          <input
+            type="password"
+            name="password"
+            autoComplete={
+              mode === "register" ? "new-password" : "current-password"
+            }
+            value={password}
+            onChange={handlePasswordChange}
+            required
+          />
         </label>
         {errorMessage && (
           <p className="save-details__message save-details__message--error" role="alert">
             {errorMessage}
           </p>
         )}
-        <button type="submit" className="save-details__button">Create account</button>
-        <p className="save-details__login">
-          Already have an account? <Link to="/login" state={{ userName: customer.email }}>Log in</Link>
-        </p>
+        <button type="submit" className="save-details__button">
+          {mode === "register"
+            ? "Create account and save order"
+            : "Sign in and save order"}
+        </button>
       </form>
-
-      <div className="save-details__help">
-        <h3>Questions about your order?</h3>
-        <p>
-          <Link to="/about">FAQ</Link> · <Link to="/about#contact">Contact us</Link>
-        </p>
-      </div>
     </section>
-  )
+  );
 }
