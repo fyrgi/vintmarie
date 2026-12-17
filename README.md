@@ -19,6 +19,8 @@ secure authentication. Accounts and orders are stored in the browser's
 history are also browser-local and are not shared across devices. The cart is
 held in memory and clears when the page is reloaded.
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/fyrgi/vintmarie?utm_source=readme&utm_medium=badge)
+
 ## Getting started
 
 Use Node.js `^20.19.0` or `>=22.12.0` and npm.
